@@ -31,10 +31,16 @@
   }
   .flip-num { font-size: 16.5vh; font-weight: 700; line-height: 1; color: #f5f5f5; }
   .flip-colon { font-size: 12vh; font-weight: 700; line-height: 1; color: #777777; margin-bottom: 1.5vh; }
-  #date-str { font-size: 3.1vh; color: #bbbbbb; margin-top: 1.8vh; text-align: center; }
+  #date-str { font-size: 3.1vh; color: #bbbbbb; margin-bottom: 1.8vh; text-align: center; }
+  #holiday-str {
+    color: #ff9f0a;
+    font-weight: 600;
+    margin: 0 1vw;
+  }
   #lunar-str {
     font-family: "DFXingKai-W5", "XingKai TC", "DFKai-SB", "BiauKai", "STKaiti", "Kaiti TC", serif;
-    font-size: 3.8vh; color: #f0b44c; margin-left: 1vw;
+    font-size: 3.8vh; color: #f0b44c;
+    margin-left: 0.4vw;
   }
   .bottom-row { display: flex; justify-content: space-between; width: 100%; height: 48vh; }
   .card {
@@ -87,16 +93,17 @@
 </head>
 <body>
   <div class="top-clock">
+    <div id="date-str">
+      <span id="solar-str">JS 尚未執行</span>
+      <span id="holiday-str"></span>
+      <span id="lunar-str"></span>
+    </div>
     <div class="flip-row">
       <div class="flip-card"><span class="flip-num" id="hh">00</span></div>
       <div class="flip-colon">:</div>
       <div class="flip-card"><span class="flip-num" id="mm">00</span></div>
       <div class="flip-colon">:</div>
       <div class="flip-card"><span class="flip-num" id="ss">00</span></div>
-    </div>
-    <div id="date-str">
-      <span id="solar-str">JS 尚未執行</span>
-      <span id="lunar-str"></span>
     </div>
   </div>
   <div class="bottom-row">
@@ -130,6 +137,31 @@ window.onerror = function(msg, src, line) {
   if (s) s.innerHTML = "ERR L" + line + ": " + msg;
 };
 function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+function getTaiwanHoliday(y, m, d) {
+  var fixedMap = {
+    "1-1": "元旦",
+    "2-28": "和平紀念日",
+    "4-4": "兒童節",
+    "4-5": "清明節",
+    "5-1": "勞動節",
+    "10-10": "國慶日",
+    "12-25": "行憲紀念日"
+  };
+  var lunarHolidayMap = {
+    "2027-02-05": "小年夜",
+    "2027-02-06": "除夕",
+    "2027-02-07": "春節初一",
+    "2027-02-08": "春節初二",
+    "2027-02-09": "春節初三",
+    "2027-06-09": "端午節",
+    "2027-09-15": "中秋節"
+  };
+  var fullKey = y + "-" + pad2(m) + "-" + pad2(d);
+  if (lunarHolidayMap[fullKey]) return lunarHolidayMap[fullKey];
+  return fixedMap[m + "-" + d] || "";
+}
+
 function updateClock() {
   var now = new Date();
   document.getElementById("hh").innerHTML = pad2(now.getHours());
@@ -138,9 +170,13 @@ function updateClock() {
   var days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
   var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
   document.getElementById("solar-str").innerHTML = y + " 年 " + m + " 月 " + d + " 日 " + days[now.getDay()];
+
+  var holiday = getTaiwanHoliday(y, m, d);
+  document.getElementById("holiday-str").innerHTML = holiday ? "· " + holiday + " ·" : "·";
+
   var key = y + "-" + pad2(m) + "-" + pad2(d);
   var lunarMap = { "2027-01-01": "農曆十一月廿四", "2027-01-02": "農曆十一月廿五" };
-  document.getElementById("lunar-str").innerHTML = lunarMap[key] ? "· " + lunarMap[key] : "";
+  document.getElementById("lunar-str").innerHTML = lunarMap[key] || "";
 }
 function setWeatherTheme(code) {
   var card = document.getElementById("w-card"), fx = document.getElementById("w-fx-layer"), icon = document.getElementById("w-icon");
