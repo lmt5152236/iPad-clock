@@ -22,7 +22,7 @@
   }
 
   /* ========================================================= */
-  /* 上方：翻頁鐘（時 : 分 : 秒）+ 公曆與農曆                   */
+  /* 上方：翻頁鐘（時 : 分 : 秒等大）+ 公曆與農曆                */
   /* ========================================================= */
   .top-clock {
     height: 45vh;
@@ -36,7 +36,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.4vw;
+    gap: 1.2vw;
   }
   .flip-card {
     position: relative;
@@ -51,14 +51,6 @@
     align-items: center;
     justify-content: center;
   }
-  .flip-card.sec-card {
-    width: 13vw;
-    height: 19vh;
-    align-self: flex-end;
-    margin-bottom: 1vh;
-    background-color: #121212;
-  }
-  /* 中央翻頁縫線 */
   .flip-card::after {
     content: "";
     position: absolute;
@@ -78,16 +70,12 @@
     color: #f5f5f5;
     font-variant-numeric: tabular-nums;
   }
-  .sec-card .flip-num {
-    font-size: 10.5vh;
-    color: #d4d4d4;
-  }
   .flip-colon {
     font-size: 12vh;
     font-weight: 700;
     line-height: 1;
     color: #777777;
-    margin-bottom: 2vh;
+    margin-bottom: 1.5vh;
   }
   .flip-anim {
     -webkit-animation: flipTick 0.35s ease-out;
@@ -234,7 +222,7 @@
     100% { transform: scale(1.2); opacity: 1; }
   }
 
-  /* 右下角新聞跑馬燈（144s） */
+  /* 右下角新聞跑馬燈（120s） */
   .news-header {
     font-size: 2.5vh;
     color: #888888;
@@ -260,8 +248,8 @@
     line-height: 1.15;
     font-weight: 600;
     color: #ffffff;
-    -webkit-animation: marquee-scroll 144s linear infinite;
-    animation: marquee-scroll 144s linear infinite;
+    -webkit-animation: marquee-scroll 120s linear infinite;
+    animation: marquee-scroll 120s linear infinite;
   }
   .news-sep {
     color: #ff9f0a;
@@ -283,14 +271,14 @@
 </head>
 <body>
 
-  <!-- 上方：翻頁鐘（含秒數）與公曆／農曆 -->
+  <!-- 上方：翻頁鐘（含秒數等大）與公曆／農曆 -->
   <div class="top-clock">
     <div class="flip-row">
       <div class="flip-card"><span class="flip-num" id="hh">00</span></div>
       <div class="flip-colon">:</div>
       <div class="flip-card"><span class="flip-num" id="mm">00</span></div>
       <div class="flip-colon">:</div>
-      <div class="flip-card sec-card"><span class="flip-num" id="ss">00</span></div>
+      <div class="flip-card"><span class="flip-num" id="ss">00</span></div>
     </div>
     <div id="date-str">
       <span id="solar-str">載入日期中...</span>
@@ -322,7 +310,7 @@
       <div class="news-viewport">
         <div class="marquee-track" id="news-track">正在載入新聞摘要...</div>
       </div>
-      <div class="news-footer" id="news-status">每 20 分鐘更新一次 · 144s</div>
+      <div class="news-footer" id="news-status">每 20 分鐘更新一次 · 120s</div>
     </div>
   </div>
 
@@ -344,7 +332,6 @@
     el.className = "flip-num flip-anim";
   }
 
-  // 農曆轉換（優先使用瀏覽器 chinese 曆法，iOS 12 無法解析時走精簡查表備援）
   function getLunarText(dateObj) {
     try {
       if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {
@@ -356,181 +343,4 @@
         var m = "", d = "";
         for (var i = 0; i < parts.length; i++) {
           if (parts[i].type === "month") m = parts[i].value;
-          if (parts[i].type === "day") d = parts[i].value;
-        }
-        if (m && d) return "農曆 " + m + d;
-      }
-    } catch (e) {}
-
-    // 2026–2027 常用備援對照（若 iOS 12 沒支援 chinese calendar）
-    var key = dateObj.getFullYear() + "-" + pad2(dateObj.getMonth() + 1) + "-" + pad2(dateObj.getDate());
-    var fallbackMap = {
-      "2027-01-01": "農曆 十一月廿四",
-      "2027-01-02": "農曆 十一月廿五"
-    };
-    return fallbackMap[key] || "";
-  }
-
-  function updateClock() {
-    var now = new Date();
-    setFlipDigit("hh", pad2(now.getHours()));
-    setFlipDigit("mm", pad2(now.getMinutes()));
-    setFlipDigit("ss", pad2(now.getSeconds()));
-
-    var y = now.getFullYear();
-    var mon = now.getMonth() + 1;
-    var d = now.getDate();
-    var dateKey = y + "-" + mon + "-" + d;
-    if (dateKey !== lastDateKey) {
-      lastDateKey = dateKey;
-      var days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
-      document.getElementById("solar-str").innerHTML = y + " 年 " + mon + " 月 " + d + " 日 " + days[now.getDay()];
-      var lunar = getLunarText(now);
-      document.getElementById("lunar-str").innerHTML = lunar ? "· " + lunar : "";
-    }
-  }
-
-  function setWeatherTheme(code) {
-    var card = document.getElementById("w-card");
-    var fxLayer = document.getElementById("w-fx-layer");
-    var iconBox = document.getElementById("w-icon-box");
-    fxLayer.innerHTML = "";
-
-    if (code === 0) {
-      card.style.background = "linear-gradient(135deg, #1b263b 0%, #1e3a5f 100%)";
-      iconBox.innerHTML = '<span class="w-icon" style="color:#ffb703;">☀️</span>';
-      var glow = document.createElement("div");
-      glow.className = "sun-glow";
-      fxLayer.appendChild(glow);
-    } else if (code <= 3) {
-      card.style.background = "linear-gradient(135deg, #14213d 0%, #202b42 100%)";
-      iconBox.innerHTML = '<span class="w-icon">⛅</span>';
-      for (var i = 0; i < 2; i++) {
-        var cloud = document.createElement("div");
-        cloud.className = "cloud-drift";
-        cloud.style.width = (110 + i * 40) + "px";
-        cloud.style.height = (50 + i * 20) + "px";
-        cloud.style.top = (15 + i * 25) + "%";
-        cloud.style.webkitAnimationDuration = (25 + i * 15) + "s";
-        cloud.style.animationDuration = (25 + i * 15) + "s";
-        cloud.style.webkitAnimationDelay = (i * 4) + "s";
-        cloud.style.animationDelay = (i * 4) + "s";
-        fxLayer.appendChild(cloud);
-      }
-    } else if (code <= 67 || (code >= 80 && code <= 82)) {
-      card.style.background = "linear-gradient(135deg, #101820 0%, #172230 100%)";
-      iconBox.innerHTML = '<span class="w-icon" style="color:#81b29a;">🌧️</span>';
-      for (var j = 0; j < 12; j++) {
-        var drop = document.createElement("div");
-        drop.className = "rain-drop";
-        drop.style.left = (Math.random() * 95) + "%";
-        drop.style.top = (Math.random() * -20) + "px";
-        drop.style.webkitAnimationDuration = (0.7 + Math.random() * 0.6) + "s";
-        drop.style.animationDuration = (0.7 + Math.random() * 0.6) + "s";
-        drop.style.webkitAnimationDelay = (Math.random() * 1.5) + "s";
-        drop.style.animationDelay = (Math.random() * 1.5) + "s";
-        fxLayer.appendChild(drop);
-      }
-    } else {
-      card.style.background = "linear-gradient(135deg, #12161a 0%, #1b2026 100%)";
-      iconBox.innerHTML = '<span class="w-icon">☁️</span>';
-      var cloudDark = document.createElement("div");
-      cloudDark.className = "cloud-drift";
-      cloudDark.style.width = "180px";
-      cloudDark.style.height = "70px";
-      cloudDark.style.top = "30%";
-      cloudDark.style.background = "rgba(255, 255, 255, 0.05)";
-      cloudDark.style.webkitAnimationDuration = "35s";
-      cloudDark.style.animationDuration = "35s";
-      fxLayer.appendChild(cloudDark);
-    }
-  }
-
-  function fetchWeather() {
-    var xhr = new XMLHttpRequest();
-    var url = "https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current_weather=true&timezone=Asia%2FTaipei";
-    xhr.open("GET", url, true);
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState === 4 && xhr.status === 200) {
-        try {
-          var data = JSON.parse(xhr.responseText);
-          var cw = data.current_weather;
-          var temp = Math.round(cw.temperature);
-          var code = cw.weathercode;
-          var desc = "多雲時晴";
-          if (code === 0) desc = "晴朗無雲";
-          else if (code <= 3) desc = "多雲 / 晴時多雲";
-          else if (code <= 48) desc = "有霧";
-          else if (code <= 67) desc = "有雨";
-          else if (code <= 82) desc = "陣雨";
-          else desc = "雷雨";
-
-          document.getElementById("temp").innerHTML = temp + "°C";
-          document.getElementById("weather-desc").innerHTML = desc + " · 風速 " + cw.windspeed + " km/h";
-          setWeatherTheme(code);
-        } catch (e) {
-          document.getElementById("weather-desc").innerHTML = "氣象解析異常";
-        }
-      }
-    };
-    xhr.send();
-  }
-
-  var fallbackHeadlines = [
-    "桌面儀表板運作中",
-    "板橋即時氣象同步中",
-    "若未顯示即時新聞，可改由排程更新 JSON"
-  ];
-
-  function renderNews(titles, label) {
-    var joined = "";
-    for (var i = 0; i < titles.length; i++) {
-      joined += titles[i] + "<span class='news-sep'>●</span>";
-    }
-    document.getElementById("news-track").innerHTML = joined + joined;
-    document.getElementById("news-source").innerHTML = label;
-  }
-
-  function fetchNews() {
-    var xhr = new XMLHttpRequest();
-    var rssUrl = encodeURIComponent("https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant");
-    var apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + rssUrl;
-    xhr.open("GET", apiUrl, true);
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState === 4) {
-        if (xhr.status === 200) {
-          try {
-            var res = JSON.parse(xhr.responseText);
-            var list = [];
-            if (res && res.items && res.items.length > 0) {
-              var maxCount = res.items.length > 8 ? 8 : res.items.length;
-              for (var i = 0; i < maxCount; i++) {
-                if (res.items[i].title) {
-                  list.push(res.items[i].title);
-                }
-              }
-            }
-            if (list.length > 0) {
-              renderNews(list, "Google 新聞");
-              document.getElementById("news-status").innerHTML = "已同步最新標題 · 144s";
-              return;
-            }
-          } catch (e) {}
-        }
-        renderNews(fallbackHeadlines, "離線備援");
-        document.getElementById("news-status").innerHTML = "外部來源未回應，顯示備援 · 144s";
-      }
-    };
-    xhr.send();
-  }
-
-  updateClock();
-  fetchWeather();
-  fetchNews();
-
-  setInterval(updateClock, 1000);
-  setInterval(fetchWeather, 1800000);
-  setInterval(fetchNews, 1200000);
-</script>
-</body>
-</html>
+          if (parts[i].type
