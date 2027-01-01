@@ -222,7 +222,7 @@
     100% { transform: scale(1.2); opacity: 1; }
   }
 
-  /* 右下角新聞跑馬燈（120s） */
+  /* 右下角：多行垂直捲動新聞（120s） */
   .news-header {
     font-size: 2.5vh;
     color: #888888;
@@ -233,35 +233,42 @@
   .news-viewport {
     position: relative;
     flex: 1;
-    margin: 1.5vh 0;
+    margin: 1.4vh 0;
     overflow: hidden;
     border-top: 1px solid #252525;
     border-bottom: 1px solid #252525;
-    display: flex;
-    align-items: center;
   }
   .marquee-track {
-    display: inline-block;
-    white-space: nowrap;
-    padding-left: 100%;
-    font-size: 8.2vh;
-    line-height: 1.15;
+    display: block;
+    -webkit-animation: marquee-scroll-y 120s linear infinite;
+    animation: marquee-scroll-y 120s linear infinite;
+  }
+  .news-group {
+    padding: 1.2vh 0;
+  }
+  .news-item {
+    font-size: 4.1vh;
+    line-height: 1.32;
     font-weight: 600;
     color: #ffffff;
-    -webkit-animation: marquee-scroll 120s linear infinite;
-    animation: marquee-scroll 96s linear infinite;
+    padding: 1vh 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+    word-break: break-word;
   }
-  .news-sep {
+  .news-item:last-child {
+    border-bottom: none;
+  }
+  .news-dot {
     color: #ff9f0a;
-    margin: 0 2.5vw;
+    margin-right: 1vw;
   }
-  @-webkit-keyframes marquee-scroll {
+  @-webkit-keyframes marquee-scroll-y {
     0%   { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
-    100% { -webkit-transform: translate3d(-100%, 0, 0); transform: translate3d(-100%, 0, 0); }
+    100% { -webkit-transform: translate3d(0, -50%, 0); transform: translate3d(0, -50%, 0); }
   }
-  @keyframes marquee-scroll {
+  @keyframes marquee-scroll-y {
     0%   { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(-100%, 0, 0); }
+    100% { transform: translate3d(0, -50%, 0); }
   }
   .news-footer {
     font-size: 1.8vh;
@@ -304,13 +311,17 @@
 
     <div class="card">
       <div class="news-header">
-        <span>即時新聞跑馬燈</span>
+        <span>即時新聞清單</span>
         <span id="news-source">RSS</span>
       </div>
       <div class="news-viewport">
-        <div class="marquee-track" id="news-track">正在載入新聞摘要...</div>
+        <div class="marquee-track" id="news-track">
+          <div class="news-group">
+            <div class="news-item"><span class="news-dot">●</span>正在載入新聞摘要...</div>
+          </div>
+        </div>
       </div>
-      <div class="news-footer" id="news-status">每 20 分鐘更新一次 · 120s</div>
+      <div class="news-footer" id="news-status">每 20 分鐘更新一次 · 120s 多行捲動</div>
     </div>
   </div>
 
@@ -485,17 +496,24 @@
   var fallbackHeadlines = [
     "桌面儀表板運作中",
     "板橋即時氣象同步中",
-    "RSS 來源未回應，改顯示備援標題"
+    "RSS 來源未回應，改顯示備援標題",
+    "多行垂直捲動模式已啟用"
   ];
 
-  function renderNews(titles, label) {
-    var joined = "";
+  function buildGroupHtml(titles) {
+    var out = "<div class='news-group'>";
     for (var i = 0; i < titles.length; i++) {
-      joined += titles[i] + "<span class='news-sep'>●</span>";
+      out += "<div class='news-item'><span class='news-dot'>●</span>" + titles[i] + "</div>";
     }
+    out += "</div>";
+    return out;
+  }
+
+  function renderNews(titles, label) {
     var track = document.getElementById("news-track");
     var src = document.getElementById("news-source");
-    if (track) track.innerHTML = joined + joined;
+    var group = buildGroupHtml(titles);
+    if (track) track.innerHTML = group + group;
     if (src) src.innerHTML = label;
   }
 
@@ -521,23 +539,23 @@
               }
               if (list.length > 0) {
                 renderNews(list, "Google 新聞");
-                if (statusEl) statusEl.innerHTML = "已同步最新標題 · 120s";
+                if (statusEl) statusEl.innerHTML = "已同步最新標題 · 120s 多行捲動";
                 return;
               }
             } catch (e) {}
           }
           renderNews(fallbackHeadlines, "備援");
-          if (statusEl) statusEl.innerHTML = "狀態 HTTP " + xhr.status + " · 120s";
+          if (statusEl) statusEl.innerHTML = "狀態 HTTP " + xhr.status + " · 120s 多行捲動";
         }
       };
       xhr.ontimeout = function () {
         renderNews(fallbackHeadlines, "備援");
-        if (statusEl) statusEl.innerHTML = "新聞連線逾時 · 120s";
+        if (statusEl) statusEl.innerHTML = "新聞連線逾時 · 120s 多行捲動";
       };
       xhr.send();
     } catch (e) {
       renderNews(fallbackHeadlines, "備援");
-      if (statusEl) statusEl.innerHTML = "新聞請求被擋 · 120s";
+      if (statusEl) statusEl.innerHTML = "新聞請求被擋 · 120s 多行捲動";
     }
   }
 
