@@ -56,38 +56,57 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    overflow: hidden;
   }
+  /* 左下角天氣 */
   .weather-title { font-size: 2.6vh; color: #888888; margin-bottom: 1vh; }
   .weather-temp { font-size: 11vh; font-weight: 600; line-height: 1.05; }
   .weather-desc { font-size: 3vh; color: #cccccc; margin-top: 1.5vh; }
-  .cal-header {
-    text-align: center;
+
+  /* 右下角新聞跑馬燈 */
+  .news-header {
     font-size: 2.6vh;
-    font-weight: 600;
-    color: #dddddd;
-    margin-bottom: 1vh;
+    color: #888888;
+    margin-bottom: 1.4vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  table.cal-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: center;
-    table-layout: fixed;
+  .news-viewport {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    border-top: 1px solid #252525;
+    border-bottom: 1px solid #252525;
+    display: flex;
+    align-items: center;
   }
-  .cal-table th {
-    color: #777777;
+  .marquee-track {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    font-size: 4.4vh;
+    font-weight: 500;
+    color: #f2f2f2;
+    -webkit-animation: marquee-scroll 38s linear infinite;
+    animation: marquee-scroll 38s linear infinite;
+  }
+  .news-sep {
+    color: #ff9f0a;
+    margin: 0 2.5vw;
+  }
+  @-webkit-keyframes marquee-scroll {
+    0%   { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
+    100% { -webkit-transform: translate3d(-100%, 0, 0); transform: translate3d(-100%, 0, 0); }
+  }
+  @keyframes marquee-scroll {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
+  }
+  .news-footer {
     font-size: 2vh;
-    padding-bottom: 0.8vh;
-  }
-  .cal-table td {
-    font-size: 2.3vh;
-    padding: 0.55vh 0;
-    color: #cccccc;
-  }
-  .cal-table td.today {
-    background-color: #ffffff;
-    color: #000000;
-    font-weight: bold;
-    border-radius: 8px;
+    color: #777777;
+    margin-top: 1.2vh;
   }
 </style>
 </head>
@@ -100,18 +119,31 @@
 
   <div class="bottom-row">
     <div class="card">
-      <div class="weather-title" id="city-name">新北市板橋區 · 即時天氣</div>
+      <div class="weather-title">新北市板橋區 · 即時天氣</div>
       <div class="weather-temp" id="temp">--°C</div>
       <div class="weather-desc" id="weather-desc">更新氣象資料中...</div>
     </div>
 
     <div class="card">
-      <div class="cal-header" id="cal-title">2027年 1月</div>
-      <table class="cal-table" id="cal-body"></table>
+      <div class="news-header">
+        <span>即時新聞跑馬燈</span>
+        <span id="news-source">RSS</span>
+      </div>
+      <div class="news-viewport">
+        <div class="marquee-track" id="news-track">正在載入新聞摘要...</div>
+      </div>
+      <div class="news-footer" id="news-status">每 20 分鐘更新一次</div>
     </div>
   </div>
 
 <script>
+  // 備援標題（若舊 Safari 無法連上外部 RSS 轉譯服務時顯示）
+  var fallbackHeadlines = [
+    "桌面儀表板運作中",
+    "板橋即時氣象同步中",
+    "若未顯示即時新聞，可改由排程更新 JSON"
+  ];
+
   function updateClock() {
     var now = new Date();
     var h = now.getHours();
@@ -126,32 +158,6 @@
     var d = now.getDate();
     var dayName = days[now.getDay()];
     document.getElementById("date-str").innerHTML = y + " 年 " + mon + " 月 " + d + " 日  " + dayName;
-  }
-
-  function renderCalendar() {
-    var now = new Date();
-    var year = now.getFullYear();
-    var month = now.getMonth();
-    var today = now.getDate();
-
-    document.getElementById("cal-title").innerHTML = year + " 年 " + (month + 1) + " 月";
-
-    var firstDay = new Date(year, month, 1).getDay();
-    var daysInMonth = new Date(year, month + 1, 0).getDate();
-
-    var html = "<tr><th>日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr><tr>";
-    for (var i = 0; i < firstDay; i++) {
-      html += "<td></td>";
-    }
-    for (var day = 1; day <= daysInMonth; day++) {
-      if ((firstDay + day - 1) % 7 === 0 && day !== 1) {
-        html += "</tr><tr>";
-      }
-      var cls = (day === today) ? " class='today'" : "";
-      html += "<td" + cls + ">" + day + "</td>";
-    }
-    html += "</tr>";
-    document.getElementById("cal-body").innerHTML = html;
   }
 
   function fetchWeather() {
@@ -183,13 +189,55 @@
     xhr.send();
   }
 
+  function renderNews(titles, label) {
+    var joined = "";
+    for (var i = 0; i < titles.length; i++) {
+      joined += titles[i] + "<span class='news-sep'>●</span>";
+    }
+    document.getElementById("news-track").innerHTML = joined + joined;
+    document.getElementById("news-source").innerHTML = label;
+  }
+
+  function fetchNews() {
+    var xhr = new XMLHttpRequest();
+    var rssUrl = encodeURIComponent("https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant");
+    var apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + rssUrl;
+    xhr.open("GET", apiUrl, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        if (xhr.status === 200) {
+          try {
+            var res = JSON.parse(xhr.responseText);
+            var list = [];
+            if (res && res.items && res.items.length > 0) {
+              var maxCount = res.items.length > 8 ? 8 : res.items.length;
+              for (var i = 0; i < maxCount; i++) {
+                if (res.items[i].title) {
+                  list.push(res.items[i].title);
+                }
+              }
+            }
+            if (list.length > 0) {
+              renderNews(list, "Google 新聞");
+              document.getElementById("news-status").innerHTML = "已同步最新標題";
+              return;
+            }
+          } catch (e) {}
+        }
+        renderNews(fallbackHeadlines, "離線備援");
+        document.getElementById("news-status").innerHTML = "外部來源未回應，顯示備援";
+      }
+    };
+    xhr.send();
+  }
+
   updateClock();
-  renderCalendar();
   fetchWeather();
+  fetchNews();
 
   setInterval(updateClock, 1000);
   setInterval(fetchWeather, 1800000);
-  setInterval(renderCalendar, 3600000);
+  setInterval(fetchNews, 1200000);
 </script>
 </body>
 </html>
