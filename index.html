@@ -100,8 +100,12 @@
     text-align: center;
   }
   #lunar-str {
+    font-family: "DFXingKai-W5", "XingKai TC", "DFKai-SB", "BiauKai", "STKaiti", "Kaiti TC", cursive, serif;
+    font-size: 3.8vh;
+    font-weight: 500;
     color: #f0b44c;
     margin-left: 1vw;
+    letter-spacing: 0.12em;
   }
 
   /* ========================================================= */
@@ -155,18 +159,29 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 1.5vh 0;
+    margin: 1vh 0;
   }
   .weather-temp { font-size: 11.5vh; font-weight: 600; line-height: 1; }
-  .weather-desc { font-size: 3vh; color: rgba(255,255,255,0.9); }
+  .weather-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6vh;
+  }
+  .weather-pop {
+    font-size: 3.1vh;
+    font-weight: 600;
+    color: #7cc6fe;
+  }
+  .weather-desc { font-size: 2.9vh; color: rgba(255,255,255,0.9); }
   .weather-icon-box {
-    width: 12vh;
-    height: 12vh;
+    width: 11vh;
+    height: 11vh;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .w-icon { font-size: 9vh; }
+  .w-icon { font-size: 8.5vh; }
 
   .rain-drop {
     position: absolute;
@@ -301,8 +316,11 @@
         <div class="weather-title">新北市板橋區 · 即時天氣</div>
         <div class="weather-body">
           <div class="weather-temp" id="temp">--°C</div>
-          <div class="weather-icon-box" id="w-icon-box">
-            <span class="w-icon">☁️</span>
+          <div class="weather-meta">
+            <div class="weather-icon-box" id="w-icon-box">
+              <span class="w-icon">☁️</span>
+            </div>
+            <div class="weather-pop" id="rain-prob">降雨 --%</div>
           </div>
         </div>
         <div class="weather-desc" id="weather-desc">更新氣象資料中...</div>
@@ -450,11 +468,37 @@
     }
   }
 
+  function getCurrentHourPop(data, cw) {
+    try {
+      if (!data || !data.hourly || !data.hourly.precipitation_probability) return null;
+      var probs = data.hourly.precipitation_probability;
+      var times = data.hourly.time || [];
+      var targetPrefix = cw && cw.time ? cw.time.slice(0, 13) : "";
+
+      if (targetPrefix) {
+        for (var i = 0; i < times.length; i++) {
+          if (times[i].indexOf(targetPrefix) === 0 && probs[i] !== null && probs[i] !== undefined) {
+            return probs[i];
+          }
+        }
+      }
+      var now = new Date();
+      var localPrefix = now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate()) + "T" + pad2(now.getHours());
+      for (var j = 0; j < times.length; j++) {
+        if (times[j].indexOf(localPrefix) === 0 && probs[j] !== null && probs[j] !== undefined) {
+          return probs[j];
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
   function fetchWeather() {
     var descEl = document.getElementById("weather-desc");
+    var popEl = document.getElementById("rain-prob");
     try {
       var xhr = new XMLHttpRequest();
-      var url = "https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current_weather=true&timezone=Asia%2FTaipei";
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current_weather=true&hourly=precipitation_probability&timezone=Asia%2FTaipei";
       xhr.open("GET", url, true);
       xhr.timeout = 10000;
       xhr.onreadystatechange = function () {
@@ -475,6 +519,11 @@
 
               document.getElementById("temp").innerHTML = temp + "°C";
               if (descEl) descEl.innerHTML = desc + " · 風速 " + cw.windspeed + " km/h";
+
+              var pop = getCurrentHourPop(data, cw);
+              if (popEl) {
+                popEl.innerHTML = (pop !== null) ? ("降雨 " + pop + "%") : "降雨 --%";
+              }
               setWeatherTheme(code);
             } catch (e) {
               if (descEl) descEl.innerHTML = "氣象解析失敗";
