@@ -20,17 +20,12 @@
     justify-content: space-between;
     padding: 2.2vh 3.5vw;
   }
-
-  /* ========================================================= */
-  /* 上方：翻頁鐘（大小不動：時 : 分 : 秒等大）+ 公曆與農曆     */
-  /* ========================================================= */
   .top-clock {
     height: 45vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    z-index: 2;
   }
   .flip-row {
     display: flex;
@@ -45,7 +40,6 @@
     background-color: #161616;
     border: 1px solid #2c2c2c;
     border-radius: 18px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -59,16 +53,12 @@
     top: 50%;
     height: 2px;
     background-color: rgba(0, 0, 0, 0.78);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
-    z-index: 3;
   }
   .flip-num {
     font-size: 16.5vh;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.02em;
     color: #f5f5f5;
-    font-variant-numeric: tabular-nums;
   }
   .flip-colon {
     font-size: 12vh;
@@ -77,44 +67,21 @@
     color: #777777;
     margin-bottom: 1.5vh;
   }
-  .flip-anim {
-    -webkit-animation: flipTick 0.35s ease-out;
-    animation: flipTick 0.35s ease-out;
-  }
-  @-webkit-keyframes flipTick {
-    0%   { -webkit-transform: scaleY(0.82); opacity: 0.65; }
-    60%  { -webkit-transform: scaleY(1.03); opacity: 1; }
-    100% { -webkit-transform: scaleY(1); opacity: 1; }
-  }
-  @keyframes flipTick {
-    0%   { transform: scaleY(0.82); opacity: 0.65; }
-    60%  { transform: scaleY(1.03); opacity: 1; }
-    100% { transform: scaleY(1); opacity: 1; }
-  }
-
   #date-str {
     font-size: 3.1vh;
     color: #bbbbbb;
     margin-top: 1.8vh;
-    letter-spacing: 0.15vw;
     text-align: center;
   }
   #lunar-str {
-    font-family: "DFXingKai-W5", "XingKai TC", "DFKai-SB", "BiauKai", "STKaiti", "Kaiti TC", cursive, serif;
+    font-family: "DFXingKai-W5", "XingKai TC", "DFKai-SB", "BiauKai", "STKaiti", "Kaiti TC", serif;
     font-size: 3.8vh;
-    font-weight: 500;
     color: #f0b44c;
     margin-left: 1vw;
-    letter-spacing: 0.12em;
   }
-
-  /* ========================================================= */
-  /* 中間左右卡片：天氣｜新聞                                   */
-  /* ========================================================= */
   .middle-row {
     display: flex;
     justify-content: space-between;
-    align-items: stretch;
     width: 100%;
     height: 36.5vh;
   }
@@ -130,123 +97,20 @@
     justify-content: space-between;
     overflow: hidden;
     position: relative;
-    z-index: 2;
-  }
-
-  /* 左側天氣 */
-  .weather-card {
-    transition: background 1s ease;
-    background-size: 200% 200%;
-  }
-  .weather-bg-fx {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 1;
-    overflow: hidden;
-    pointer-events: none;
-    border-radius: 20px;
-  }
-  .weather-content {
-    position: relative;
-    z-index: 3;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
   }
   .weather-title { font-size: 2.3vh; color: rgba(255,255,255,0.72); }
   .weather-body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 0.4vh 0;
   }
   .weather-temp { font-size: 10vh; font-weight: 600; line-height: 1; }
-  .weather-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.4vh;
-  }
-  .weather-pop {
-    font-size: 2.7vh;
-    font-weight: 600;
-    color: #7cc6fe;
-  }
+  .weather-meta { text-align: right; }
+  .weather-pop { font-size: 2.7vh; font-weight: 600; color: #7cc6fe; }
   .weather-desc { font-size: 2.5vh; color: rgba(255,255,255,0.9); }
-  .weather-icon-box {
-    width: 9vh;
-    height: 9vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
   .w-icon { font-size: 7.2vh; }
-
-  .rain-drop {
-    position: absolute;
-    background: linear-gradient(transparent, rgba(174, 219, 255, 0.6));
-    width: 2px;
-    height: 35px;
-    opacity: 0.7;
-    -webkit-animation: fall linear infinite;
-    animation: fall linear infinite;
-  }
-  @-webkit-keyframes fall {
-    0% { -webkit-transform: translateY(-40px) translateX(0); opacity: 0; }
-    50% { opacity: 0.7; }
-    100% { -webkit-transform: translateY(240px) translateX(-20px); opacity: 0; }
-  }
-  @keyframes fall {
-    0% { transform: translateY(-40px) translateX(0); opacity: 0; }
-    50% { opacity: 0.7; }
-    100% { transform: translateY(240px) translateX(-20px); opacity: 0; }
-  }
-  .cloud-drift {
-    position: absolute;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 50%;
-    filter: blur(25px);
-    -webkit-filter: blur(25px);
-    -webkit-animation: drift linear infinite;
-    animation: drift linear infinite;
-  }
-  @-webkit-keyframes drift {
-    0% { -webkit-transform: translateX(-120px); }
-    100% { -webkit-transform: translateX(380px); }
-  }
-  @keyframes drift {
-    0% { transform: translateX(-120px); }
-    100% { transform: translateX(380px); }
-  }
-  .sun-glow {
-    position: absolute;
-    top: -20px; right: -20px;
-    width: 150px; height: 150px;
-    background: radial-gradient(circle, rgba(255, 193, 7, 0.25) 0%, rgba(255, 140, 0, 0.05) 50%, transparent 75%);
-    border-radius: 50%;
-    -webkit-animation: pulse 6s ease-in-out infinite alternate;
-    animation: pulse 6s ease-in-out infinite alternate;
-  }
-  @-webkit-keyframes pulse {
-    0% { -webkit-transform: scale(0.9); opacity: 0.7; }
-    100% { -webkit-transform: scale(1.2); opacity: 1; }
-  }
-  @keyframes pulse {
-    0% { transform: scale(0.9); opacity: 0.7; }
-    100% { transform: scale(1.2); opacity: 1; }
-  }
-
-  /* 右側新聞（120s 多行垂直捲動） */
-  .news-header {
-    font-size: 2.3vh;
-    color: #888888;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  .news-header { font-size: 2.3vh; color: #888888; display: flex; justify-content: space-between; }
   .news-viewport {
-    position: relative;
     flex: 1;
     margin: 1vh 0;
     overflow: hidden;
@@ -255,41 +119,30 @@
   }
   .marquee-track {
     display: block;
-    -webkit-animation: marquee-scroll-y 120s linear infinite;
-    animation: marquee-scroll-y 120s linear infinite;
+    -webkit-animation: scrollY 120s linear infinite;
+    animation: scrollY 120s linear infinite;
   }
-  .news-group { padding: 0.8vh 0; }
   .news-item {
     font-size: 3.4vh;
     line-height: 1.28;
     font-weight: 600;
-    color: #ffffff;
     padding: 0.75vh 0;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
-    word-break: break-word;
+    border-bottom: 1px dashed rgba(255,255,255,0.12);
   }
-  .news-item:last-child { border-bottom: none; }
   .news-dot { color: #ff9f0a; margin-right: 0.8vw; }
-  @-webkit-keyframes marquee-scroll-y {
-    0%   { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); }
-    100% { -webkit-transform: translate3d(0, -50%, 0); transform: translate3d(0, -50%, 0); }
+  @-webkit-keyframes scrollY {
+    0% { -webkit-transform: translate3d(0, 0, 0); }
+    100% { -webkit-transform: translate3d(0, -50%, 0); }
   }
-  @keyframes marquee-scroll-y {
-    0%   { transform: translate3d(0, 0, 0); }
+  @keyframes scrollY {
+    0% { transform: translate3d(0, 0, 0); }
     100% { transform: translate3d(0, -50%, 0); }
   }
-  .news-footer {
-    font-size: 1.7vh;
-    color: #777777;
-  }
-
-  /* ========================================================= */
-  /* 最下方：橫向巨蟹座當日運勢板塊                             */
-  /* ========================================================= */
+  .news-footer { font-size: 1.7vh; color: #777777; }
   .zodiac-bar {
     width: 100%;
     height: 11.5vh;
-    background: linear-gradient(90deg, #171a26 0%, #14161f 55%, #181a24 100%);
+    background-color: #161924;
     border: 1px solid #2b2f42;
     border-radius: 18px;
     padding: 0 2.2vw;
@@ -299,41 +152,13 @@
     gap: 1.6vw;
     overflow: hidden;
   }
-  .zodiac-left {
-    display: flex;
-    align-items: center;
-    gap: 1vw;
-    white-space: nowrap;
-  }
-  .zodiac-badge {
-    font-size: 2.6vh;
-    font-weight: 700;
-    color: #9ec5ff;
-  }
-  .zodiac-stars {
-    font-size: 2.4vh;
-    color: #f4c430;
-    letter-spacing: 0.08em;
-  }
-  .zodiac-center {
-    flex: 1;
-    font-size: 2.6vh;
-    font-weight: 600;
-    color: #f3f4f6;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .zodiac-right {
-    font-size: 2.1vh;
-    color: #b8c0cc;
-    white-space: nowrap;
-  }
+  .zodiac-badge { font-size: 2.6vh; font-weight: 700; color: #9ec5ff; white-space: nowrap; }
+  .zodiac-stars { font-size: 2.4vh; color: #f4c430; white-space: nowrap; }
+  .zodiac-center { flex: 1; font-size: 2.6vh; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .zodiac-right { font-size: 2.1vh; color: #b8c0cc; white-space: nowrap; }
 </style>
 </head>
 <body>
-
-  <!-- 上方：翻頁鐘（大小不動）與公曆／農曆 -->
   <div class="top-clock">
     <div class="flip-row">
       <div class="flip-card"><span class="flip-num" id="hh">00</span></div>
@@ -343,28 +168,22 @@
       <div class="flip-card"><span class="flip-num" id="ss">00</span></div>
     </div>
     <div id="date-str">
-      <span id="solar-str">載入日期中...</span>
+      <span id="solar-str">JS 尚未執行</span>
       <span id="lunar-str"></span>
     </div>
   </div>
 
-  <!-- 中間：左天氣、右新聞 -->
   <div class="middle-row">
-    <div class="card weather-card" id="w-card">
-      <div class="weather-bg-fx" id="w-fx-layer"></div>
-      <div class="weather-content">
-        <div class="weather-title">新北市板橋區 · 即時天氣</div>
-        <div class="weather-body">
-          <div class="weather-temp" id="temp">--°C</div>
-          <div class="weather-meta">
-            <div class="weather-icon-box" id="w-icon-box">
-              <span class="w-icon">☁️</span>
-            </div>
-            <div class="weather-pop" id="rain-prob">降雨 --%</div>
-          </div>
+    <div class="card" id="w-card">
+      <div class="weather-title">新北市板橋區 · 即時天氣</div>
+      <div class="weather-body">
+        <div class="weather-temp" id="temp">--°C</div>
+        <div class="weather-meta">
+          <div class="w-icon" id="w-icon">☁️</div>
+          <div class="weather-pop" id="rain-prob">降雨 --%</div>
         </div>
-        <div class="weather-desc" id="weather-desc">更新氣象資料中...</div>
       </div>
+      <div class="weather-desc" id="weather-desc">更新氣象資料中...</div>
     </div>
 
     <div class="card">
@@ -374,99 +193,120 @@
       </div>
       <div class="news-viewport">
         <div class="marquee-track" id="news-track">
-          <div class="news-group">
-            <div class="news-item"><span class="news-dot">●</span>正在載入新聞摘要...</div>
-          </div>
+          <div class="news-item"><span class="news-dot">●</span>正在載入新聞摘要...</div>
         </div>
       </div>
       <div class="news-footer" id="news-status">每 20 分鐘更新一次 · 120s 多行捲動</div>
     </div>
   </div>
 
-  <!-- 最下方：橫向巨蟹座當日運勢 -->
   <div class="zodiac-bar">
-    <div class="zodiac-left">
-      <span class="zodiac-badge">♋ 巨蟹座</span>
-      <span class="zodiac-stars" id="zodiac-stars">★★★★☆</span>
-    </div>
-    <div class="zodiac-center" id="zodiac-summary">穩紮穩打的一天，先收尾再開新局。</div>
-    <div class="zodiac-right" id="zodiac-detail">事業：細節把關 ｜ 財運：守成為上 ｜ 幸運色：銀白</div>
+    <span class="zodiac-badge">♋ 巨蟹座</span>
+    <span class="zodiac-stars" id="zodiac-stars">★★★★☆</span>
+    <span class="zodiac-center" id="zodiac-summary">穩紮穩打的一天，先收尾再開新局。</span>
+    <span class="zodiac-right" id="zodiac-detail">事業：細節把關 ｜ 財運：守成為上 ｜ 幸運色：銀白</span>
   </div>
 
 <script>
-  var prevValues = { hh: "", mm: "", ss: "" };
-  var lastDateKey = "";
+function pad2(n) { return n < 10 ? "0" + n : "" + n; }
 
-  function pad2(n) {
-    return n < 10 ? "0" + n : String(n);
-  }
+function updateClock() {
+  var now = new Date();
+  document.getElementById("hh").innerHTML = pad2(now.getHours());
+  document.getElementById("mm").innerHTML = pad2(now.getMinutes());
+  document.getElementById("ss").innerHTML = pad2(now.getSeconds());
 
-  function setFlipDigit(id, val) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.innerHTML = val;
-    if (prevValues[id] !== val) {
-      prevValues[id] = val;
-      el.className = "flip-num flip-anim";
-    }
-  }
+  var days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+  var y = now.getFullYear();
+  var m = now.getMonth() + 1;
+  var d = now.getDate();
+  document.getElementById("solar-str").innerHTML = y + " 年 " + m + " 月 " + d + " 日 " + days[now.getDay()];
 
-  function getLunarText(dateObj) {
-    var key = dateObj.getFullYear() + "-" + pad2(dateObj.getMonth() + 1) + "-" + pad2(dateObj.getDate());
-    var fallbackMap = {
-      "2027-01-01": "農曆 十一月廿四",
-      "2027-01-02": "農曆 十一月廿五"
-    };
-    if (fallbackMap[key]) return fallbackMap[key];
+  var key = y + "-" + pad2(m) + "-" + pad2(d);
+  var lunarMap = { "2027-01-01": "農曆十一月廿四", "2027-01-02": "農曆十一月廿五" };
+  document.getElementById("lunar-str").innerHTML = lunarMap[key] ? "· " + lunarMap[key] : "";
+}
 
-    try {
-      if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {
-        var text = new Intl.DateTimeFormat("zh-TW-u-ca-chinese", {
-          month: "short",
-          day: "numeric"
-        }).format(dateObj);
-        if (text) return "農曆 " + text;
+function fetchWeather() {
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", "https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current_weather=true&hourly=precipitation_probability&timezone=Asia%2FTaipei", true);
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4) {
+      if (xhr.status === 200) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          var cw = data.current_weather;
+          var code = cw.weathercode;
+          var desc = code === 0 ? "晴朗無雲" : (code <= 3 ? "多雲 / 晴時多雲" : (code <= 67 ? "有雨" : "陰雲"));
+          document.getElementById("temp").innerHTML = Math.round(cw.temperature) + "°C";
+          document.getElementById("weather-desc").innerHTML = desc + " · 風速 " + cw.windspeed + " km/h";
+          document.getElementById("w-icon").innerHTML = code === 0 ? "☀️" : (code <= 3 ? "⛅" : (code <= 67 ? "🌧️" : "☁️"));
+          document.getElementById("w-card").style.backgroundColor = code === 0 ? "#1b2b44" : (code <= 3 ? "#182232" : "#121a24");
+
+          var probs = (data.hourly && data.hourly.precipitation_probability) || [];
+          var times = (data.hourly && data.hourly.time) || [];
+          var prefix = (cw.time || "").slice(0, 13);
+          var pop = "--";
+          for (var i = 0; i < times.length; i++) {
+            if (times[i].indexOf(prefix) === 0 && probs[i] != null) { pop = probs[i]; break; }
+          }
+          document.getElementById("rain-prob").innerHTML = "降雨 " + pop + "%";
+        } catch (e) {
+          document.getElementById("weather-desc").innerHTML = "氣象解析失敗";
+        }
+      } else {
+        document.getElementById("weather-desc").innerHTML = "氣象 HTTP " + xhr.status;
       }
-    } catch (e) {}
-    return "";
-  }
-
-  var cancerPool = [
-    {
-      stars: "★★★★☆",
-      summary: "穩紮穩打的一天，先收尾再開新局。",
-      detail: "事業：細節把關 ｜ 財運：守成為上 ｜ 幸運色：銀白"
-    },
-    {
-      stars: "★★★★★",
-      summary: "直覺敏銳，適合溝通協調與整合資源。",
-      detail: "事業：貴人提點 ｜ 財運：平穩可規劃 ｜ 幸運色：珍珠灰"
-    },
-    {
-      stars: "★★★☆☆",
-      summary: "放慢步調更少出錯，避免同時多線分心。",
-      detail: "事業：先辦急件 ｜ 財運：核對小額支出 ｜ 幸運色：深海藍"
-    },
-    {
-      stars: "★★★★☆",
-      summary: "人際互動升溫，務實合作最有效率。",
-      detail: "事業：對齊目標 ｜ 財運：合理回饋 ｜ 幸運色：暖米色"
     }
-  ];
+  };
+  xhr.send();
+}
 
-  function updateZodiac(dateObj) {
-    var seed = dateObj.getFullYear() * 10000 + (dateObj.getMonth() + 1) * 100 + dateObj.getDate();
-    var item = cancerPool[seed % cancerPool.length];
-    var sEl = document.getElementById("zodiac-stars");
-    var sumEl = document.getElementById("zodiac-summary");
-    var detEl = document.getElementById("zodiac-detail");
-    if (sEl) sEl.innerHTML = item.stars;
-    if (sumEl) sumEl.innerHTML = item.summary;
-    if (detEl) detEl.innerHTML = item.detail;
+function renderNews(list, label) {
+  var html = "";
+  for (var i = 0; i < list.length; i++) {
+    html += "<div class='news-item'><span class='news-dot'>●</span>" + list[i] + "</div>";
   }
+  document.getElementById("news-track").innerHTML = html + html;
+  document.getElementById("news-source").innerHTML = label;
+}
 
-  function updateClock() {
-    try {
-      var now = new Date();
-      setFlipDigit("hh", pad2(now.getHours()));
-      setFlipDigit("mm",
+function fetchNews() {
+  var fallback = ["桌面儀表板運作中", "板橋氣象同步中", "新聞來源未回應，顯示備援", "120s 多行捲動"];
+  var xhr = new XMLHttpRequest();
+  var url = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant");
+  xhr.open("GET", url, true);
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4) {
+      if (xhr.status === 200) {
+        try {
+          var res = JSON.parse(xhr.responseText);
+          var list = [];
+          if (res && res.items) {
+            for (var i = 0; i < res.items.length && list.length < 8; i++) {
+              if (res.items[i].title) list.push(res.items[i].title);
+            }
+          }
+          if (list.length > 0) {
+            renderNews(list, "Google 新聞");
+            document.getElementById("news-status").innerHTML = "已同步最新標題 · 120s 多行捲動";
+            return;
+          }
+        } catch (e) {}
+      }
+      renderNews(fallback, "備援");
+      document.getElementById("news-status").innerHTML = "狀態 HTTP " + xhr.status + " · 120s 多行捲動";
+    }
+  };
+  xhr.send();
+}
+
+updateClock();
+fetchWeather();
+fetchNews();
+setInterval(updateClock, 1000);
+setInterval(fetchWeather, 1800000);
+setInterval(fetchNews, 1200000);
+</script>
+</body>
+</html>
