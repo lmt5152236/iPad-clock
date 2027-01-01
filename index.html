@@ -16,7 +16,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 2.2vh 3.5vw;
+    padding: 2.5vh 3.5vw;
   }
   .top-clock { height: 45vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .flip-row { display: flex; align-items: center; justify-content: center; gap: 1vw; }
@@ -36,10 +36,10 @@
     font-family: "DFXingKai-W5", "XingKai TC", "DFKai-SB", "BiauKai", "STKaiti", "Kaiti TC", serif;
     font-size: 3.8vh; color: #f0b44c; margin-left: 1vw;
   }
-  .middle-row { display: flex; justify-content: space-between; width: 100%; height: 36.5vh; }
+  .bottom-row { display: flex; justify-content: space-between; width: 100%; height: 48vh; }
   .card {
     background-color: #141414; border: 1px solid #2a2a2a; border-radius: 20px;
-    padding: 1.8vh 2.2vw; width: 48.5%; height: 100%;
+    padding: 2.2vh 2.5vw; width: 48.5%; height: 100%;
     display: flex; flex-direction: column; justify-content: space-between;
     overflow: hidden; position: relative; z-index: 2;
   }
@@ -49,19 +49,19 @@
     z-index: 1; overflow: hidden; pointer-events: none; border-radius: 20px;
   }
   .weather-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-  .weather-title { font-size: 2.3vh; color: rgba(255,255,255,0.72); }
-  .weather-body { display: flex; align-items: center; justify-content: space-between; }
-  .weather-temp { font-size: 10vh; font-weight: 600; line-height: 1; }
+  .weather-title { font-size: 2.6vh; color: rgba(255,255,255,0.72); }
+  .weather-body { display: flex; align-items: center; justify-content: space-between; margin: 1vh 0; }
+  .weather-temp { font-size: 11.5vh; font-weight: 600; line-height: 1; }
   .weather-meta { text-align: right; }
-  .weather-pop { font-size: 2.7vh; font-weight: 600; color: #7cc6fe; }
-  .weather-desc { font-size: 2.5vh; color: rgba(255,255,255,0.9); }
-  .w-icon { font-size: 7.2vh; }
+  .weather-pop { font-size: 3.1vh; font-weight: 600; color: #7cc6fe; }
+  .weather-desc { font-size: 2.9vh; color: rgba(255,255,255,0.9); }
+  .w-icon { font-size: 8.5vh; }
   .rain-drop {
     position: absolute; background: linear-gradient(transparent, rgba(174, 219, 255, 0.65));
     width: 2px; height: 35px; opacity: 0.7; -webkit-animation: fall linear infinite; animation: fall linear infinite;
   }
-  @-webkit-keyframes fall { 0% { -webkit-transform: translateY(-40px); opacity: 0; } 50% { opacity: 0.7; } 100% { -webkit-transform: translateY(240px); opacity: 0; } }
-  @keyframes fall { 0% { transform: translateY(-40px); opacity: 0; } 50% { opacity: 0.7; } 100% { transform: translateY(240px); opacity: 0; } }
+  @-webkit-keyframes fall { 0% { -webkit-transform: translateY(-40px); opacity: 0; } 50% { opacity: 0.7; } 100% { -webkit-transform: translateY(280px); opacity: 0; } }
+  @keyframes fall { 0% { transform: translateY(-40px); opacity: 0; } 50% { opacity: 0.7; } 100% { transform: translateY(280px); opacity: 0; } }
   .cloud-drift {
     position: absolute; background: rgba(255, 255, 255, 0.09); border-radius: 50%;
     -webkit-animation: drift linear infinite; animation: drift linear infinite;
@@ -69,28 +69,20 @@
   @-webkit-keyframes drift { 0% { -webkit-transform: translateX(-120px); } 100% { -webkit-transform: translateX(380px); } }
   @keyframes drift { 0% { transform: translateX(-120px); } 100% { transform: translateX(380px); } }
   .sun-glow {
-    position: absolute; top: -20px; right: -20px; width: 150px; height: 150px;
+    position: absolute; top: -20px; right: -20px; width: 160px; height: 160px;
     background: radial-gradient(circle, rgba(255, 193, 7, 0.28) 0%, rgba(255, 140, 0, 0.06) 55%, transparent 75%);
     border-radius: 50%; -webkit-animation: pulse 6s ease-in-out infinite alternate; animation: pulse 6s ease-in-out infinite alternate;
   }
   @-webkit-keyframes pulse { 0% { -webkit-transform: scale(0.9); opacity: 0.7; } 100% { -webkit-transform: scale(1.2); opacity: 1; } }
-  @keyframes pulse { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: scale(1.2); opacity: 1; } }
-  .news-header { font-size: 2.3vh; color: #888888; display: flex; justify-content: space-between; }
-  .news-viewport { flex: 1; margin: 1vh 0; overflow: hidden; border-top: 1px solid #252525; border-bottom: 1px solid #252525; }
+  @keyframes pulse { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: translate(0,0) scale(1.2); opacity: 1; } }
+  .news-header { font-size: 2.5vh; color: #888888; display: flex; justify-content: space-between; }
+  .news-viewport { flex: 1; margin: 1.4vh 0; overflow: hidden; border-top: 1px solid #252525; border-bottom: 1px solid #252525; }
   .marquee-track { display: block; -webkit-animation: scrollY 120s linear infinite; animation: scrollY 120s linear infinite; }
-  .news-item { font-size: 3.4vh; line-height: 1.28; font-weight: 600; padding: 0.75vh 0; border-bottom: 1px dashed rgba(255,255,255,0.12); }
-  .news-dot { color: #ff9f0a; margin-right: 0.8vw; }
+  .news-item { font-size: 4.1vh; line-height: 1.32; font-weight: 600; padding: 1vh 0; border-bottom: 1px dashed rgba(255,255,255,0.12); }
+  .news-dot { color: #ff9f0a; margin-right: 1vw; }
   @-webkit-keyframes scrollY { 0% { -webkit-transform: translate3d(0,0,0); } 100% { -webkit-transform: translate3d(0,-50%,0); } }
   @keyframes scrollY { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(0,-50%,0); } }
-  .news-footer { font-size: 1.7vh; color: #777777; }
-  .zodiac-bar {
-    width: 100%; height: 11.5vh; background-color: #161924; border: 1px solid #2b2f42;
-    border-radius: 18px; padding: 0 2.2vw; display: flex; align-items: center; justify-content: space-between; gap: 1.6vw; overflow: hidden;
-  }
-  .zodiac-badge { font-size: 2.6vh; font-weight: 700; color: #9ec5ff; white-space: nowrap; }
-  .zodiac-stars { font-size: 2.4vh; color: #f4c430; white-space: nowrap; }
-  .zodiac-center { flex: 1; font-size: 2.6vh; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .zodiac-right { font-size: 2.1vh; color: #b8c0cc; white-space: nowrap; }
+  .news-footer { font-size: 1.8vh; color: #777777; }
 </style>
 </head>
 <body>
@@ -107,7 +99,7 @@
       <span id="lunar-str"></span>
     </div>
   </div>
-  <div class="middle-row">
+  <div class="bottom-row">
     <div class="card weather-card" id="w-card">
       <div class="weather-bg-fx" id="w-fx-layer"></div>
       <div class="weather-content">
@@ -131,12 +123,6 @@
       </div>
       <div class="news-footer" id="news-status">每 20 分鐘更新一次 · 120s 多行捲動</div>
     </div>
-  </div>
-  <div class="zodiac-bar">
-    <span class="zodiac-badge">&#9803; 巨蟹座</span>
-    <span class="zodiac-stars" id="zodiac-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
-    <span class="zodiac-center" id="zodiac-summary">穩紮穩打的一天，先收尾再開新局。</span>
-    <span class="zodiac-right" id="zodiac-detail">事業：細節把關 ｜ 財運：守成為上 ｜ 幸運色：銀白</span>
   </div>
 <script>
 window.onerror = function(msg, src, line) {
