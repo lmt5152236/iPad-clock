@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>iPad 桌面時鐘</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 45px;
+  }
+  /* 上方時間區塊 */
+  .top-clock {
+    text-align: center;
+    padding-top: 10px;
+  }
+  #time {
+    font-size: 135px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    line-height: 1.05;
+  }
+  #date-str {
+    font-size: 28px;
+    color: #aaaaaa;
+    margin-top: 8px;
+    letter-spacing: 2px;
+  }
+  /* 下方左右分割區塊 */
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+    height: 48%;
+  }
+  .card {
+    background-color: #141414;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    padding: 24px 28px;
+    width: 48%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  /* 左下角天氣 */
+  .weather-title { font-size: 22px; color: #888888; margin-bottom: 10px; }
+  .weather-temp { font-size: 76px; font-weight: 600; line-height: 1.1; }
+  .weather-desc { font-size: 26px; color: #cccccc; margin-top: 12px; }
+  /* 右下角月曆 */
+  .cal-header {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    color: #dddddd;
+    margin-bottom: 12px;
+  }
+  table.cal-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+  }
+  .cal-table th {
+    color: #777777;
+    font-size: 16px;
+    padding-bottom: 8px;
+  }
+  .cal-table td {
+    font-size: 19px;
+    padding: 5px 0;
+    color: #cccccc;
+  }
+  .cal-table td.today {
+    background-color: #ffffff;
+    color: #000000;
+    font-weight: bold;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 上方：時鐘與日期 -->
+  <div class="top-clock">
+    <div id="time">00:00</div>
+    <div id="date-str">載入日期中...</div>
+  </div>
+
+  <!-- 下方：左天氣、右月曆 -->
+  <div class="bottom-row">
+    <div class="card">
+      <div class="weather-title" id="city-name">新北市板橋區 · 即時天氣</div>
+      <div class="weather-temp" id="temp">--°C</div>
+      <div class="weather-desc" id="weather-desc">更新氣象資料中...</div>
+    </div>
+
+    <div class="card">
+      <div class="cal-header" id="cal-title">2027年 1月</div>
+      <table class="cal-table" id="cal-body"></table>
+    </div>
+  </div>
+
+<script>
+  // 1. 時鐘與日期更新 (相容 iOS 12 傳統 ES5 語法)
+  function updateClock() {
+    var now = new Date();
+    var h = now.getHours();
+    var m = now.getMinutes();
+    var s = now.getSeconds();
+    h = h < 10 ? "0" + h : h;
+    m = m < 10 ? "0" + m : m;
+    document.getElementById("time").innerHTML = h + ":" + m;
+
+    var days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+    var y = now.getFullYear();
+    var mon = now.getMonth() + 1;
+    var d = now.getDate();
+    var dayName = days[now.getDay()];
+    document.getElementById("date-str").innerHTML = y + " 年 " + mon + " 月 " + d + " 日  " + dayName;
+  }
+
+  // 2. 月曆繪製
+  function renderCalendar() {
+    var now = new Date();
+    var year = now.getFullYear();
+    var month = now.getMonth();
+    var today = now.getDate();
+
+    document.getElementById("cal-title").innerHTML = year + " 年 " + (month + 1) + " 月";
+
+    var firstDay = new Date(year, month, 1).getDay();
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    var html = "<tr><th>日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr><tr>";
+    for (var i = 0; i < firstDay; i++) {
+      html += "<td></td>";
+    }
+    for (var day = 1; day <= daysInMonth; day++) {
+      if ((firstDay + day - 1) % 7 === 0 && day !== 1) {
+        html += "</tr><tr>";
+      }
+      var cls = (day === today) ? " class='today'" : "";
+      html += "<td" + cls + ">" + day + "</td>";
+    }
+    html += "</tr>";
+    document.getElementById("cal-body").innerHTML = html;
+  }
+
+  // 3. 天氣抓取 (使用免金鑰 Open-Meteo API，預設板橋經緯度 25.01, 121.46)
+  function fetchWeather() {
+    var xhr = new XMLHttpRequest();
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current_weather=true&timezone=Asia%2FTaipei";
+    xhr.open("GET", url, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4 && xhr.status === 200) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          var cw = data.current_weather;
+          var temp = Math.round(cw.temperature);
+          var code = cw.weathercode;
+          var desc = "多雲時晴";
+          if (code === 0) desc = "晴朗無雲";
+          else if (code <= 3) desc = "多雲 / 晴時多雲";
+          else if (code <= 48) desc = "有霧";
+          else if (code <= 67) desc = "有雨";
+          else if (code <= 82) desc = "陣雨";
+          else desc = "雷雨";
+
+          document.getElementById("temp").innerHTML = temp + "°C";
+          document.getElementById("weather-desc").innerHTML = desc + " · 風速 " + cw.windspeed + " km/h";
+        } catch (e) {
+          document.getElementById("weather-desc").innerHTML = "氣象解析異常";
+        }
+      }
+    };
+    xhr.send();
+  }
+
+  updateClock();
+  renderCalendar();
+  fetchWeather();
+
+  setInterval(updateClock, 1000);
+  setInterval(fetchWeather, 1800000); // 每 30 分鐘更新一次天氣
+  setInterval(renderCalendar, 3600000); // 每小時檢查跨日更新月曆
+</script>
+</body>
+</html>
