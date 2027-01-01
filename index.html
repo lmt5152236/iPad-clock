@@ -18,88 +18,86 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 30px 45px;
+    padding: 3vh 4vw;
   }
-  /* 上方時間區塊 */
   .top-clock {
     text-align: center;
-    padding-top: 10px;
+    height: 44vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
   #time {
-    font-size: 135px;
+    font-size: 23vh;
     font-weight: 700;
-    letter-spacing: 4px;
-    line-height: 1.05;
+    letter-spacing: 0.6vw;
+    line-height: 1;
   }
   #date-str {
-    font-size: 28px;
+    font-size: 3.6vh;
     color: #aaaaaa;
-    margin-top: 8px;
-    letter-spacing: 2px;
+    margin-top: 1.5vh;
+    letter-spacing: 0.2vw;
   }
-  /* 下方左右分割區塊 */
   .bottom-row {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: stretch;
     width: 100%;
-    height: 48%;
+    height: 48vh;
   }
   .card {
     background-color: #141414;
     border: 1px solid #2a2a2a;
     border-radius: 20px;
-    padding: 24px 28px;
-    width: 48%;
+    padding: 2.5vh 2.5vw;
+    width: 48.5%;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
-  /* 左下角天氣 */
-  .weather-title { font-size: 22px; color: #888888; margin-bottom: 10px; }
-  .weather-temp { font-size: 76px; font-weight: 600; line-height: 1.1; }
-  .weather-desc { font-size: 26px; color: #cccccc; margin-top: 12px; }
-  /* 右下角月曆 */
+  .weather-title { font-size: 2.6vh; color: #888888; margin-bottom: 1vh; }
+  .weather-temp { font-size: 11vh; font-weight: 600; line-height: 1.05; }
+  .weather-desc { font-size: 3vh; color: #cccccc; margin-top: 1.5vh; }
   .cal-header {
     text-align: center;
-    font-size: 22px;
+    font-size: 2.6vh;
     font-weight: 600;
     color: #dddddd;
-    margin-bottom: 12px;
+    margin-bottom: 1vh;
   }
   table.cal-table {
     width: 100%;
     border-collapse: collapse;
     text-align: center;
+    table-layout: fixed;
   }
   .cal-table th {
     color: #777777;
-    font-size: 16px;
-    padding-bottom: 8px;
+    font-size: 2vh;
+    padding-bottom: 0.8vh;
   }
   .cal-table td {
-    font-size: 19px;
-    padding: 5px 0;
+    font-size: 2.3vh;
+    padding: 0.55vh 0;
     color: #cccccc;
   }
   .cal-table td.today {
     background-color: #ffffff;
     color: #000000;
     font-weight: bold;
-    border-radius: 50%;
+    border-radius: 8px;
   }
 </style>
 </head>
 <body>
 
-  <!-- 上方：時鐘與日期 -->
   <div class="top-clock">
     <div id="time">00:00</div>
     <div id="date-str">載入日期中...</div>
   </div>
 
-  <!-- 下方：左天氣、右月曆 -->
   <div class="bottom-row">
     <div class="card">
       <div class="weather-title" id="city-name">新北市板橋區 · 即時天氣</div>
@@ -114,12 +112,10 @@
   </div>
 
 <script>
-  // 1. 時鐘與日期更新 (相容 iOS 12 傳統 ES5 語法)
   function updateClock() {
     var now = new Date();
     var h = now.getHours();
     var m = now.getMinutes();
-    var s = now.getSeconds();
     h = h < 10 ? "0" + h : h;
     m = m < 10 ? "0" + m : m;
     document.getElementById("time").innerHTML = h + ":" + m;
@@ -132,7 +128,6 @@
     document.getElementById("date-str").innerHTML = y + " 年 " + mon + " 月 " + d + " 日  " + dayName;
   }
 
-  // 2. 月曆繪製
   function renderCalendar() {
     var now = new Date();
     var year = now.getFullYear();
@@ -159,7 +154,6 @@
     document.getElementById("cal-body").innerHTML = html;
   }
 
-  // 3. 天氣抓取 (使用免金鑰 Open-Meteo API，預設板橋經緯度 25.01, 121.46)
   function fetchWeather() {
     var xhr = new XMLHttpRequest();
     var url = "https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current_weather=true&timezone=Asia%2FTaipei";
@@ -194,8 +188,8 @@
   fetchWeather();
 
   setInterval(updateClock, 1000);
-  setInterval(fetchWeather, 1800000); // 每 30 分鐘更新一次天氣
-  setInterval(renderCalendar, 3600000); // 每小時檢查跨日更新月曆
+  setInterval(fetchWeather, 1800000);
+  setInterval(renderCalendar, 3600000);
 </script>
 </body>
 </html>
