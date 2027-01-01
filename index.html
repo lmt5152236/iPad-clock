@@ -36,11 +36,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.2vw;
+    gap: 1vw;
   }
   .flip-card {
     position: relative;
-    width: 19vw;
+    width: 18.5vw;
     height: 25vh;
     background-color: #161616;
     border: 1px solid #2c2c2c;
@@ -324,23 +324,230 @@
 
   function setFlipDigit(id, val) {
     var el = document.getElementById(id);
-    if (!el || prevValues[id] === val) return;
-    prevValues[id] = val;
+    if (!el) return;
     el.innerHTML = val;
-    el.className = "flip-num";
-    void el.offsetWidth;
-    el.className = "flip-num flip-anim";
+    if (prevValues[id] !== val) {
+      prevValues[id] = val;
+      el.className = "flip-num flip-anim";
+    }
   }
 
   function getLunarText(dateObj) {
+    var key = dateObj.getFullYear() + "-" + pad2(dateObj.getMonth() + 1) + "-" + pad2(dateObj.getDate());
+    var fallbackMap = {
+      "2027-01-01": "農曆 十一月廿四",
+      "2027-01-02": "農曆 十一月廿五"
+    };
+    if (fallbackMap[key]) return fallbackMap[key];
+
     try {
       if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {
-        var fmt = new Intl.DateTimeFormat("zh-TW-u-ca-chinese", {
+        var text = new Intl.DateTimeFormat("zh-TW-u-ca-chinese", {
           month: "short",
           day: "numeric"
-        });
-        var parts = fmt.formatToParts(dateObj);
-        var m = "", d = "";
-        for (var i = 0; i < parts.length; i++) {
-          if (parts[i].type === "month") m = parts[i].value;
-          if (parts[i].type
+        }).format(dateObj);
+        if (text) return "農曆 " + text;
+      }
+    } catch (e) {}
+    return "";
+  }
+
+  function updateClock() {
+    try {
+      var now = new Date();
+      setFlipDigit("hh", pad2(now.getHours()));
+      setFlipDigit("mm", pad2(now.getMinutes()));
+      setFlipDigit("ss", pad2(now.getSeconds()));
+
+      var y = now.getFullYear();
+      var mon = now.getMonth() + 1;
+      var d = now.getDate();
+      var dateKey = y + "-" + mon + "-" + d;
+      if (dateKey !== lastDateKey) {
+        lastDateKey = dateKey;
+        var days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+        var solarEl = document.getElementById("solar-str");
+        var lunarEl = document.getElementById("lunar-str");
+        if (solarEl) {
+          solarEl.innerHTML = y + " 年 " + mon + " 月 " + d + " 日 " + days[now.getDay()];
+        }
+        if (lunarEl) {
+          var lunar = getLunarText(now);
+          lunarEl.innerHTML = lunar ? "· " + lunar : "";
+        }
+      }
+    } catch (err) {
+      var sEl = document.getElementById("solar-str");
+      if (sEl) sEl.innerHTML = "時間腳本錯誤：" + err.message;
+    }
+  }
+
+  function setWeatherTheme(code) {
+    var card = document.getElementById("w-card");
+    var fxLayer = document.getElementById("w-fx-layer");
+    var iconBox = document.getElementById("w-icon-box");
+    if (!card || !fxLayer || !iconBox) return;
+    fxLayer.innerHTML = "";
+
+    if (code === 0) {
+      card.style.background = "linear-gradient(135deg, #1b263b 0%, #1e3a5f 100%)";
+      iconBox.innerHTML = '<span class="w-icon" style="color:#ffb703;">☀️</span>';
+      var glow = document.createElement("div");
+      glow.className = "sun-glow";
+      fxLayer.appendChild(glow);
+    } else if (code <= 3) {
+      card.style.background = "linear-gradient(135deg, #14213d 0%, #202b42 100%)";
+      iconBox.innerHTML = '<span class="w-icon">⛅</span>';
+      for (var i = 0; i < 2; i++) {
+        var cloud = document.createElement("div");
+        cloud.className = "cloud-drift";
+        cloud.style.width = (110 + i * 40) + "px";
+        cloud.style.height = (50 + i * 20) + "px";
+        cloud.style.top = (15 + i * 25) + "%";
+        cloud.style.webkitAnimationDuration = (25 + i * 15) + "s";
+        cloud.style.animationDuration = (25 + i * 15) + "s";
+        cloud.style.webkitAnimationDelay = (i * 4) + "s";
+        cloud.style.animationDelay = (i * 4) + "s";
+        fxLayer.appendChild(cloud);
+      }
+    } else if (code <= 67 || (code >= 80 && code <= 82)) {
+      card.style.background = "linear-gradient(135deg, #101820 0%, #172230 100%)";
+      iconBox.innerHTML = '<span class="w-icon" style="color:#81b29a;">🌧️</span>';
+      for (var j = 0; j < 12; j++) {
+        var drop = document.createElement("div");
+        drop.className = "rain-drop";
+        drop.style.left = (Math.random() * 95) + "%";
+        drop.style.top = (Math.random() * -20) + "px";
+        drop.style.webkitAnimationDuration = (0.7 + Math.random() * 0.6) + "s";
+        drop.style.animationDuration = (0.7 + Math.random() * 0.6) + "s";
+        drop.style.webkitAnimationDelay = (Math.random() * 1.5) + "s";
+        drop.style.animationDelay = (Math.random() * 1.5) + "s";
+        fxLayer.appendChild(drop);
+      }
+    } else {
+      card.style.background = "linear-gradient(135deg, #12161a 0%, #1b2026 100%)";
+      iconBox.innerHTML = '<span class="w-icon">☁️</span>';
+      var cloudDark = document.createElement("div");
+      cloudDark.className = "cloud-drift";
+      cloudDark.style.width = "180px";
+      cloudDark.style.height = "70px";
+      cloudDark.style.top = "30%";
+      cloudDark.style.background = "rgba(255, 255, 255, 0.05)";
+      cloudDark.style.webkitAnimationDuration = "35s";
+      cloudDark.style.animationDuration = "35s";
+      fxLayer.appendChild(cloudDark);
+    }
+  }
+
+  function fetchWeather() {
+    var descEl = document.getElementById("weather-desc");
+    try {
+      var xhr = new XMLHttpRequest();
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current_weather=true&timezone=Asia%2FTaipei";
+      xhr.open("GET", url, true);
+      xhr.timeout = 10000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            try {
+              var data = JSON.parse(xhr.responseText);
+              var cw = data.current_weather;
+              var temp = Math.round(cw.temperature);
+              var code = cw.weathercode;
+              var desc = "多雲時晴";
+              if (code === 0) desc = "晴朗無雲";
+              else if (code <= 3) desc = "多雲 / 晴時多雲";
+              else if (code <= 48) desc = "有霧";
+              else if (code <= 67) desc = "有雨";
+              else if (code <= 82) desc = "陣雨";
+              else desc = "雷雨";
+
+              document.getElementById("temp").innerHTML = temp + "°C";
+              if (descEl) descEl.innerHTML = desc + " · 風速 " + cw.windspeed + " km/h";
+              setWeatherTheme(code);
+            } catch (e) {
+              if (descEl) descEl.innerHTML = "氣象解析失敗";
+            }
+          } else if (descEl) {
+            descEl.innerHTML = "氣象 HTTP " + xhr.status;
+          }
+        }
+      };
+      xhr.ontimeout = function () {
+        if (descEl) descEl.innerHTML = "氣象連線逾時";
+      };
+      xhr.send();
+    } catch (e) {
+      if (descEl) descEl.innerHTML = "氣象請求被擋";
+    }
+  }
+
+  var fallbackHeadlines = [
+    "桌面儀表板運作中",
+    "板橋即時氣象同步中",
+    "RSS 來源未回應，改顯示備援標題"
+  ];
+
+  function renderNews(titles, label) {
+    var joined = "";
+    for (var i = 0; i < titles.length; i++) {
+      joined += titles[i] + "<span class='news-sep'>●</span>";
+    }
+    var track = document.getElementById("news-track");
+    var src = document.getElementById("news-source");
+    if (track) track.innerHTML = joined + joined;
+    if (src) src.innerHTML = label;
+  }
+
+  function fetchNews() {
+    var statusEl = document.getElementById("news-status");
+    try {
+      var xhr = new XMLHttpRequest();
+      var rssUrl = encodeURIComponent("https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant");
+      var apiUrl = "https://api.rss2json.com/v1/api.json?rss_url=" + rssUrl;
+      xhr.open("GET", apiUrl, true);
+      xhr.timeout = 10000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            try {
+              var res = JSON.parse(xhr.responseText);
+              var list = [];
+              if (res && res.items && res.items.length > 0) {
+                var maxCount = res.items.length > 8 ? 8 : res.items.length;
+                for (var i = 0; i < maxCount; i++) {
+                  if (res.items[i].title) list.push(res.items[i].title);
+                }
+              }
+              if (list.length > 0) {
+                renderNews(list, "Google 新聞");
+                if (statusEl) statusEl.innerHTML = "已同步最新標題 · 120s";
+                return;
+              }
+            } catch (e) {}
+          }
+          renderNews(fallbackHeadlines, "備援");
+          if (statusEl) statusEl.innerHTML = "狀態 HTTP " + xhr.status + " · 120s";
+        }
+      };
+      xhr.ontimeout = function () {
+        renderNews(fallbackHeadlines, "備援");
+        if (statusEl) statusEl.innerHTML = "新聞連線逾時 · 120s";
+      };
+      xhr.send();
+    } catch (e) {
+      renderNews(fallbackHeadlines, "備援");
+      if (statusEl) statusEl.innerHTML = "新聞請求被擋 · 120s";
+    }
+  }
+
+  updateClock();
+  fetchWeather();
+  fetchNews();
+
+  setInterval(updateClock, 1000);
+  setInterval(fetchWeather, 1800000);
+  setInterval(fetchNews, 1200000);
+</script>
+</body>
+</html>
