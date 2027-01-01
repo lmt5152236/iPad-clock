@@ -7,7 +7,8 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background-color: #000000;
+    background-color: #050811;
+    background-image: linear-gradient(180deg, #050811 0%, #0d1629 55%, #132238 100%);
     color: #ffffff;
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     height: 100vh;
@@ -17,12 +18,51 @@
     flex-direction: column;
     justify-content: space-between;
     padding: 2.5vh 3.5vw;
+    position: relative;
+    transition: background-image 2s ease, background-color 2s ease;
+  }
+  .sky-layer {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .sky-horizon {
+    position: absolute;
+    left: -10%; right: -10%; bottom: -22%;
+    height: 55%;
+    border-radius: 50%;
+    opacity: 0.45;
+    -webkit-transition: background 2s ease, opacity 2s ease;
+    transition: background 2s ease, opacity 2s ease;
+  }
+  .sky-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.75);
+    -webkit-animation: twinkle 4s ease-in-out infinite alternate;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @-webkit-keyframes twinkle {
+    0% { opacity: 0.2; }
+    100% { opacity: 0.9; }
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.2; }
+    100% { opacity: 0.9; }
+  }
+  .top-clock, .bottom-row {
+    position: relative;
+    z-index: 2;
   }
   .top-clock { height: 45vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .flip-row { display: flex; align-items: center; justify-content: center; gap: 1vw; }
   .flip-card {
-    position: relative; width: 18.5vw; height: 25vh; background-color: #161616;
-    border: 1px solid #2c2c2c; border-radius: 18px; overflow: hidden;
+    position: relative; width: 18.5vw; height: 25vh; background-color: rgba(22, 22, 22, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 18px; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
   }
   .flip-card::after {
@@ -30,33 +70,17 @@
     background-color: rgba(0, 0, 0, 0.78);
   }
   .flip-num { font-size: 16.5vh; font-weight: 700; line-height: 1; color: #f5f5f5; }
-  .flip-colon { font-size: 12vh; font-weight: 700; line-height: 1; color: #777777; margin-bottom: 1.5vh; }
-  #date-str {
-    font-size: 3.4vh;
-    line-height: 1.25;
-    color: #bbbbbb;
-    margin-bottom: 1.8vh;
-    text-align: center;
-  }
-  #solar-str {
-    font-size: 3.4vh;
-    color: #bbbbbb;
-  }
-  #holiday-str {
-    font-size: 3.4vh;
-    color: #ff9f0a;
-    font-weight: 600;
-    margin: 0 0.8vw;
-  }
+  .flip-colon { font-size: 12vh; font-weight: 700; line-height: 1; color: rgba(255, 255, 255, 0.55); margin-bottom: 1.5vh; }
+  #date-str { font-size: 3.4vh; line-height: 1.25; color: #d8dee9; margin-bottom: 1.8vh; text-align: center; }
+  #solar-str { font-size: 3.4vh; color: #d8dee9; }
+  #holiday-str { font-size: 3.4vh; color: #ff9f0a; font-weight: 600; margin: 0 0.8vw; }
   #lunar-str {
     font-family: "DFXingKai-W5", "XingKai TC", "DFKai-SB", "BiauKai", "STKaiti", "Kaiti TC", serif;
-    font-size: 3.4vh;
-    color: #f0b44c;
-    margin-left: 0.4vw;
+    font-size: 3.4vh; color: #f0b44c; margin-left: 0.4vw;
   }
   .bottom-row { display: flex; justify-content: space-between; width: 100%; height: 48vh; }
   .card {
-    background-color: #141414; border: 1px solid #2a2a2a; border-radius: 20px;
+    background-color: rgba(20, 20, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px;
     padding: 2.2vh 2.5vw; width: 48.5%; height: 100%;
     display: flex; flex-direction: column; justify-content: space-between;
     overflow: hidden; position: relative; z-index: 2;
@@ -67,12 +91,12 @@
     z-index: 1; overflow: hidden; pointer-events: none; border-radius: 20px;
   }
   .weather-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-  .weather-title { font-size: 2.6vh; color: rgba(255,255,255,0.72); }
+  .weather-title { font-size: 2.6vh; color: rgba(255,255,255,0.78); }
   .weather-body { display: flex; align-items: center; justify-content: space-between; margin: 1vh 0; }
   .weather-temp { font-size: 11.5vh; font-weight: 600; line-height: 1; }
   .weather-meta { text-align: right; }
   .weather-pop { font-size: 3.1vh; font-weight: 600; color: #7cc6fe; }
-  .weather-desc { font-size: 2.9vh; color: rgba(255,255,255,0.9); }
+  .weather-desc { font-size: 2.9vh; color: rgba(255,255,255,0.92); }
   .w-icon { font-size: 8.5vh; }
   .rain-drop {
     position: absolute; background: linear-gradient(transparent, rgba(174, 219, 255, 0.65));
@@ -93,17 +117,20 @@
   }
   @-webkit-keyframes pulse { 0% { -webkit-transform: scale(0.9); opacity: 0.7; } 100% { -webkit-transform: scale(1.2); opacity: 1; } }
   @keyframes pulse { 0% { transform: scale(0.9); opacity: 0.7; } 100% { transform: translate(0,0) scale(1.2); opacity: 1; } }
-  .news-header { font-size: 2.5vh; color: #888888; display: flex; justify-content: space-between; }
-  .news-viewport { flex: 1; margin: 1.4vh 0; overflow: hidden; border-top: 1px solid #252525; border-bottom: 1px solid #252525; }
+  .news-header { font-size: 2.5vh; color: #a0a8b0; display: flex; justify-content: space-between; }
+  .news-viewport { flex: 1; margin: 1.4vh 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); }
   .marquee-track { display: block; -webkit-animation: scrollY 120s linear infinite; animation: scrollY 120s linear infinite; }
   .news-item { font-size: 4.1vh; line-height: 1.32; font-weight: 600; padding: 1vh 0; border-bottom: 1px dashed rgba(255,255,255,0.12); }
   .news-dot { color: #ff9f0a; margin-right: 1vw; }
   @-webkit-keyframes scrollY { 0% { -webkit-transform: translate3d(0,0,0); } 100% { -webkit-transform: translate3d(0,-50%,0); } }
   @keyframes scrollY { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(0,-50%,0); } }
-  .news-footer { font-size: 1.8vh; color: #777777; }
+  .news-footer { font-size: 1.8vh; color: #8b949e; }
 </style>
 </head>
 <body>
+  <div class="sky-layer" id="sky-layer">
+    <div class="sky-horizon" id="sky-horizon"></div>
+  </div>
   <div class="top-clock">
     <div id="date-str">
       <span id="solar-str">JS 尚未執行</span>
@@ -148,7 +175,54 @@ window.onerror = function(msg, src, line) {
   var s = document.getElementById("solar-str");
   if (s) s.innerHTML = "ERR L" + line + ": " + msg;
 };
+var lastSkyMode = "";
 function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+function renderStars(show) {
+  var layer = document.getElementById("sky-layer");
+  if (!layer) return;
+  var old = layer.getElementsByClassName("sky-star");
+  while (old.length > 0) layer.removeChild(old[0]);
+  if (!show) return;
+  for (var i = 0; i < 24; i++) {
+    var st = document.createElement("div");
+    st.className = "sky-star";
+    st.style.left = (Math.random() * 98) + "%";
+    st.style.top = (Math.random() * 62) + "%";
+    st.style.webkitAnimationDelay = (Math.random() * 3) + "s";
+    st.style.animationDelay = (Math.random() * 3) + "s";
+    layer.appendChild(st);
+  }
+}
+
+function updateSkyByHour(h) {
+  var mode = "night";
+  if (h >= 5 && h < 7) mode = "dawn";
+  else if (h >= 7 && h < 16.5) mode = "day";
+  else if (h >= 16.5 && h < 19) mode = "dusk";
+
+  if (mode === lastSkyMode) return;
+  lastSkyMode = mode;
+
+  var horizon = document.getElementById("sky-horizon");
+  if (mode === "dawn") {
+    document.body.style.backgroundImage = "linear-gradient(180deg, #1b2442 0%, #4b4b73 55%, #b87c6a 100%)";
+    if (horizon) horizon.style.background = "radial-gradient(circle, rgba(255,180,120,0.45) 0%, transparent 70%)";
+    renderStars(false);
+  } else if (mode === "day") {
+    document.body.style.backgroundImage = "linear-gradient(180deg, #0d2b52 0%, #1c548a 58%, #3b7ea8 100%)";
+    if (horizon) horizon.style.background = "radial-gradient(circle, rgba(160,220,255,0.35) 0%, transparent 70%)";
+    renderStars(false);
+  } else if (mode === "dusk") {
+    document.body.style.backgroundImage = "linear-gradient(180deg, #171b36 0%, #4a2c52 55%, #a85432 100%)";
+    if (horizon) horizon.style.background = "radial-gradient(circle, rgba(255,130,67,0.45) 0%, transparent 70%)";
+    renderStars(false);
+  } else {
+    document.body.style.backgroundImage = "linear-gradient(180deg, #050811 0%, #0d1629 55%, #132238 100%)";
+    if (horizon) horizon.style.background = "radial-gradient(circle, rgba(40,70,120,0.25) 0%, transparent 70%)";
+    renderStars(true);
+  }
+}
 
 function getTaiwanHoliday(y, m, d) {
   var fixedMap = {
@@ -176,8 +250,12 @@ function getTaiwanHoliday(y, m, d) {
 
 function updateClock() {
   var now = new Date();
-  document.getElementById("hh").innerHTML = pad2(now.getHours());
-  document.getElementById("mm").innerHTML = pad2(now.getMinutes());
+  var h = now.getHours();
+  var mVal = now.getMinutes();
+  updateSkyByHour(h + mVal / 60);
+
+  document.getElementById("hh").innerHTML = pad2(h);
+  document.getElementById("mm").innerHTML = pad2(mVal);
   document.getElementById("ss").innerHTML = pad2(now.getSeconds());
   var days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
   var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
@@ -195,11 +273,11 @@ function setWeatherTheme(code) {
   if (!card || !fx || !icon) return;
   fx.innerHTML = "";
   if (code === 0) {
-    card.style.background = "linear-gradient(135deg, #1b263b 0%, #1e3a5f 100%)";
+    card.style.background = "linear-gradient(135deg, rgba(27,38,59,0.85) 0%, rgba(30,58,95,0.85) 100%)";
     icon.innerHTML = "&#9728;";
     var glow = document.createElement("div"); glow.className = "sun-glow"; fx.appendChild(glow);
   } else if (code <= 3) {
-    card.style.background = "linear-gradient(135deg, #14213d 0%, #202b42 100%)";
+    card.style.background = "linear-gradient(135deg, rgba(20,33,61,0.85) 0%, rgba(32,43,66,0.85) 100%)";
     icon.innerHTML = "&#9925;";
     for (var i = 0; i < 2; i++) {
       var c = document.createElement("div"); c.className = "cloud-drift";
@@ -208,7 +286,7 @@ function setWeatherTheme(code) {
       fx.appendChild(c);
     }
   } else if (code <= 67 || (code >= 80 && code <= 82)) {
-    card.style.background = "linear-gradient(135deg, #101820 0%, #172230 100%)";
+    card.style.background = "linear-gradient(135deg, rgba(16,24,32,0.88) 0%, rgba(23,34,48,0.88) 100%)";
     icon.innerHTML = "&#127783;";
     for (var j = 0; j < 12; j++) {
       var r = document.createElement("div"); r.className = "rain-drop";
@@ -217,7 +295,7 @@ function setWeatherTheme(code) {
       fx.appendChild(r);
     }
   } else {
-    card.style.background = "linear-gradient(135deg, #12161a 0%, #1b2026 100%)";
+    card.style.background = "linear-gradient(135deg, rgba(18,22,26,0.85) 0%, rgba(27,32,38,0.85) 100%)";
     icon.innerHTML = "&#9729;";
   }
 }
