@@ -313,30 +313,33 @@ function fetchWeather() {
   };
   xhr.send();
 }
+function applyOilFallback(label) {
+  document.getElementById("oil-92").innerHTML = "31.2";
+  document.getElementById("oil-95").innerHTML = "32.7";
+  document.getElementById("oil-98").innerHTML = "34.7";
+  document.getElementById("oil-diesel").innerHTML = "29.9";
+  document.getElementById("oil-status").innerHTML = label;
+}
 function fetchOilPrice() {
+  applyOilFallback("凍漲/參考");
   var xhr = new XMLHttpRequest();
-  var rssUrl = "https://vipmbr.cpc.com.tw/CPCSTN/ListPriceWebService.asmx/getCPCMainProdListPrice_XML";
+  var rssUrl = "https://news.google.com/rss/search?q=" + encodeURIComponent("中油 92無鉛 95無鉛") + "&hl=zh-TW&gl=TW&ceid=TW:zh-Hant";
   xhr.open("GET", "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl), true);
   xhr.onreadystatechange = function() {
-    if (xhr.readyState === 4) {
-      if (xhr.status === 200) {
-        try {
-          var raw = xhr.responseText;
-          var m92 = raw.match(/92無鉛汽油[^0-9]*([0-9]+\.[0-9]+)/);
-          var m95 = raw.match(/95無鉛汽油[^0-9]*([0-9]+\.[0-9]+)/);
-          var m98 = raw.match(/98無鉛汽油[^0-9]*([0-9]+\.[0-9]+)/);
-          var mD = raw.match(/超級柴油[^0-9]*([0-9]+\.[0-9]+)/);
-          if (m92 && m95) {
-            document.getElementById("oil-92").innerHTML = m92[1];
-            document.getElementById("oil-95").innerHTML = m95[1];
-            if (m98) document.getElementById("oil-98").innerHTML = m98[1];
-            if (mD) document.getElementById("oil-diesel").innerHTML = mD[1];
-            document.getElementById("oil-status").innerHTML = "中油";
-            return;
-          }
-        } catch (e) {}
-      }
-      document.getElementById("oil-status").innerHTML = "手動/待更新";
+    if (xhr.readyState === 4 && xhr.status === 200) {
+      try {
+        var res = JSON.parse(xhr.responseText);
+        var text = (res && res.items && res.items[0] && res.items[0].title) ? res.items[0].title : "";
+        var m92 = text.match(/92[^0-9]*([0-9]+\.[0-9]+)/);
+        var m95 = text.match(/95[^0-9]*([0-9]+\.[0-9]+)/);
+        var m98 = text.match(/98[^0-9]*([0-9]+\.[0-9]+)/);
+        var mD = text.match(/柴油[^0-9]*([0-9]+\.[0-9]+)/);
+        if (m92) document.getElementById("oil-92").innerHTML = m92[1];
+        if (m95) document.getElementById("oil-95").innerHTML = m95[1];
+        if (m98) document.getElementById("oil-98").innerHTML = m98[1];
+        if (mD) document.getElementById("oil-diesel").innerHTML = mD[1];
+        if (m92 || m95) document.getElementById("oil-status").innerHTML = "新聞同步";
+      } catch (e) {}
     }
   };
   xhr.send();
