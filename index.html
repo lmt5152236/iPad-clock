@@ -89,13 +89,12 @@
     border: 1px solid rgba(255, 255, 255, 0.26);
   }
   .news-header { position: relative; z-index: 3; font-size: 2.5vh; color: #c5cdd6; display: flex; justify-content: space-between; }
-  .news-viewport { position: relative; z-index: 3; flex: 1; margin: 1.4vh 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.16); border-bottom: 1px solid rgba(255,255,255,0.16); }
+  .news-viewport { position: relative; z-index: 3; flex: 1; margin-top: 1.4vh; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.16); }
   .marquee-track { display: block; -webkit-animation: scrollY 120s linear infinite; animation: scrollY 120s linear infinite; }
   .news-item { font-size: 4.1vh; line-height: 1.32; font-weight: 600; padding: 1vh 0; border-bottom: 1px dashed rgba(255,255,255,0.16); }
   .news-dot { color: #ff9f0a; margin-right: 1vw; }
   @-webkit-keyframes scrollY { 0% { -webkit-transform: translate3d(0,0,0); } 100% { -webkit-transform: translate3d(0,-50%,0); } }
   @keyframes scrollY { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(0,-50%,0); } }
-  .news-footer { position: relative; z-index: 3; font-size: 1.8vh; color: #a8b2bd; }
 </style>
 </head>
 <body>
@@ -133,7 +132,6 @@
           <div class="news-item"><span class="news-dot">&#9679;</span>正在載入新聞摘要...</div>
         </div>
       </div>
-      <div class="news-footer" id="news-status">每 20 分鐘更新一次 · 120s 多行捲動</div>
     </div>
   </div>
 <script>
@@ -283,7 +281,7 @@ function renderNews(list, label) {
   document.getElementById("news-source").innerHTML = label;
 }
 function fetchNews() {
-  var fallback = ["桌面儀表板運作中", "板橋氣象同步中", "新聞來源未回應，顯示備援", "120s 多行捲動"];
+  var fallback = ["桌面儀表板運作中", "板橋氣象同步中", "新聞來源未回應，顯示備援"];
   var xhr = new XMLHttpRequest();
   xhr.open("GET", "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant"), true);
   xhr.onreadystatechange = function() {
@@ -292,11 +290,10 @@ function fetchNews() {
         try {
           var res = JSON.parse(xhr.responseText), list = [];
           if (res && res.items) { for (var i = 0; i < res.items.length && list.length < 8; i++) if (res.items[i].title) list.push(res.items[i].title); }
-          if (list.length > 0) { renderNews(list, "Google 新聞"); document.getElementById("news-status").innerHTML = "已同步 · 120s"; return; }
+          if (list.length > 0) { renderNews(list, "Google 新聞"); return; }
         } catch (e) {}
       }
       renderNews(fallback, "備援");
-      document.getElementById("news-status").innerHTML = "HTTP " + xhr.status + " · 120s";
     }
   };
   xhr.send();
