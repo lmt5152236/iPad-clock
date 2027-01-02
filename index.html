@@ -162,7 +162,11 @@
   .weather-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
   .weather-title { font-size: 2vh; color: rgba(255,255,255,0.82); }
   .weather-body { display: flex; align-items: center; justify-content: space-between; }
-  .weather-temp { font-size: 10.8vh; font-weight: 600; line-height: 0.96; }
+  .weather-temp { font-size: 10.8vh; font-weight: 600; line-height: 0.96; color: #ffffff; }
+  .weather-temp.t-cold { color: #4da6ff; text-shadow: 0 0 14px rgba(77, 166, 255, 0.35); }
+  .weather-temp.t-cool { color: #8ad4ff; }
+  .weather-temp.t-warm { color: #ff9f43; }
+  .weather-temp.t-hot  { color: #ff453a; text-shadow: 0 0 14px rgba(255, 69, 58, 0.38); }
   .weather-meta { display: flex; align-items: center; gap: 1vw; }
   .weather-pop { font-size: 2.2vh; font-weight: 600; color: #9ad4ff; }
   .weather-desc { font-size: 2vh; color: rgba(255,255,255,0.95); }
@@ -382,6 +386,18 @@ function renderWeekForecast(daily) {
   }
   box.innerHTML = html;
 }
+function applyTempColor(tempC) {
+  var el = document.getElementById("temp");
+  if (!el) return;
+  var cls = "weather-temp";
+  if (typeof tempC === "number" && !isNaN(tempC)) {
+    if (tempC <= 15) cls += " t-cold";
+    else if (tempC <= 19) cls += " t-cool";
+    else if (tempC >= 30) cls += " t-hot";
+    else if (tempC >= 26) cls += " t-warm";
+  }
+  el.className = cls;
+}
 function fetchWeather() {
   var xhr = new XMLHttpRequest();
   xhr.open("GET", "https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current_weather=true&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei", true);
@@ -389,7 +405,9 @@ function fetchWeather() {
     if (xhr.readyState === 4 && xhr.status === 200) {
       try {
         var data = JSON.parse(xhr.responseText), cw = data.current_weather, code = cw.weathercode;
-        document.getElementById("temp").innerHTML = Math.round(cw.temperature) + "°C";
+        var tempRound = Math.round(cw.temperature);
+        document.getElementById("temp").innerHTML = tempRound + "°C";
+        applyTempColor(tempRound);
         document.getElementById("weather-desc").innerHTML = codeToText(code) + " · 風速 " + cw.windspeed + " km/h";
         setWeatherTheme(code);
         var probs = (data.hourly && data.hourly.precipitation_probability) || [], times = (data.hourly && data.hourly.time) || [], prefix = (cw.time || "").slice(0, 13), pop = "--";
