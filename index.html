@@ -34,20 +34,23 @@
   .top-clock, .bottom-row { position: relative; z-index: 2; width: 100%; }
   .top-clock { height: 55.5%; display: flex; flex-direction: column; justify-content: space-between; }
   #date-str {
+    position: relative;
+    z-index: 3;
     width: 100%;
     font-size: 2.95vh;
     line-height: 1.15;
-    color: #d8dee9;
+    color: #e6edf7;
     text-align: left;
-    padding: 0.1vh 0.4vw 0.6vh 0.4vw;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.2vh 0.6vw 0.6vh 0.6vw;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
   }
-  #solar-str { font-size: 2.95vh; color: #d8dee9; }
+  #solar-str { font-size: 2.95vh; color: #e6edf7; }
   #holiday-str { font-size: 2.95vh; color: #ff9f0a; font-weight: 600; margin: 0 0.6vw; }
-  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 2.95vh; color: #f0b44c; margin-left: 0.25vw; }
+  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 2.95vh; color: #f6c453; margin-left: 0.25vw; }
 
   .clock-main-row {
     display: flex;
@@ -61,9 +64,9 @@
     height: 100%;
     border-radius: 22px;
     padding: 1.1vh 1.2vw 1.2vh 1.2vw;
-    background-color: rgba(20, 26, 38, 0.86);
-    background-image: linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 50%, rgba(8,13,24,0.58) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: #121c30;
+    background-image: linear-gradient(165deg, #1b2f52 0%, #121d33 58%, #0b111e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 28px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
@@ -71,7 +74,66 @@
     overflow: hidden;
     position: relative;
   }
+  .clock-sky-bg {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .clock-orbit-svg {
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+  }
+  .celestial-glow {
+    position: absolute;
+    left: 0; top: 0;
+    width: 160px; height: 160px;
+    margin-left: -80px; margin-top: -80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 206, 92, 0.42) 0%, rgba(255, 159, 28, 0.14) 48%, transparent 72%);
+    -webkit-transform: translate3d(50%, 40%, 0);
+    transform: translate3d(50%, 40%, 0);
+  }
+  .celestial-body {
+    position: absolute;
+    left: 0; top: 0;
+    width: 34px; height: 34px;
+    margin-left: -17px; margin-top: -17px;
+    border-radius: 50%;
+    background: #ffd166;
+    box-shadow: 0 0 18px rgba(255, 209, 102, 0.9), 0 0 38px rgba(255, 159, 28, 0.45);
+    -webkit-transform: translate3d(50%, 40%, 0);
+    transform: translate3d(50%, 40%, 0);
+  }
+  .celestial-body.is-moon {
+    background: #e8f1ff;
+    box-shadow: 0 0 16px rgba(190, 222, 255, 0.85), 0 0 34px rgba(118, 169, 255, 0.45);
+  }
+  .celestial-body.is-moon::after {
+    content: "";
+    position: absolute;
+    right: -3px; top: -2px;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: rgba(16, 26, 46, 0.35);
+  }
+  .orbit-label {
+    position: absolute;
+    bottom: 1.1vh;
+    font-size: 1.55vh;
+    color: rgba(226, 236, 250, 0.72);
+    letter-spacing: 0.04em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+  }
+  .orbit-label.rise { left: 1.4vw; }
+  .orbit-label.set { right: 1.4vw; }
+  .orbit-label.phase { left: 50%; -webkit-transform: translateX(-50%); transform: translateX(-50%); color: rgba(255, 226, 158, 0.85); }
+
   .flip-row {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -83,8 +145,8 @@
   }
   .flip-card {
     position: relative; flex: 0 0 27.6%; height: 100%; max-height: 29vh;
-    background-color: rgba(16, 18, 24, 0.94);
-    border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; overflow: hidden;
+    background-color: rgba(13, 17, 24, 0.76);
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; overflow: hidden;
   }
   .flip-card::after {
     content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px;
@@ -110,7 +172,8 @@
   }
   .flip-colon {
     display: flex; align-items: center; justify-content: center; height: 100%;
-    font-size: 10.5vh; font-weight: 700; line-height: 1; color: #8c9ba5; margin-bottom: 0;
+    font-size: 10.5vh; font-weight: 700; line-height: 1; color: #e2e8f0; margin-bottom: 0;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
   }
 
   .oil-card {
@@ -251,7 +314,18 @@
   <div class="sky-layer" id="sky-layer"></div>
   <div class="top-clock">
     <div class="clock-main-row">
-      <div class="clock-card">
+      <div class="clock-card" id="clock-card">
+        <div class="clock-sky-bg" id="clock-sky-bg">
+          <svg class="clock-orbit-svg" viewBox="0 0 800 320" preserveAspectRatio="none">
+            <line x1="24" y1="268" x2="776" y2="268" stroke="rgba(255,255,255,0.22)" stroke-width="2" stroke-dasharray="6 6" />
+            <path id="orbit-arc" d="M 56 268 Q 400 28 744 268" fill="none" stroke="rgba(255,220,145,0.34)" stroke-width="3" />
+          </svg>
+          <div class="celestial-glow" id="celestial-glow"></div>
+          <div class="celestial-body" id="celestial-body"></div>
+          <div class="orbit-label rise" id="orbit-rise">日出 06:38</div>
+          <div class="orbit-label phase" id="orbit-phase">白天軌道</div>
+          <div class="orbit-label set" id="orbit-set">日落 17:16</div>
+        </div>
         <div id="date-str"><span id="solar-str">載入中...</span><span id="holiday-str"></span><span id="lunar-str"></span></div>
         <div class="flip-row">
           <div class="flip-card"><span class="flip-num" id="hh">00</span></div>
@@ -358,6 +432,63 @@ function updateSkyByHour(h) {
   else if (mode === "dusk") { document.body.style.backgroundImage = "linear-gradient(180deg, #171b36 0%, #4a2c52 55%, #a85432 100%)"; renderStars(false); }
   else { document.body.style.backgroundImage = "linear-gradient(180deg, #050811 0%, #0d1629 55%, #132238 100%)"; renderStars(true); }
 }
+function updateClockCelestial(now) {
+  var card = document.getElementById("clock-card");
+  var bodyEl = document.getElementById("celestial-body");
+  var glowEl = document.getElementById("celestial-glow");
+  var arcEl = document.getElementById("orbit-arc");
+  var riseEl = document.getElementById("orbit-rise");
+  var setEl = document.getElementById("orbit-set");
+  var phaseEl = document.getElementById("orbit-phase");
+  if (!card || !bodyEl || !glowEl) return;
+
+  var hours = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+  var sunrise = 6.63; // 約 06:38
+  var sunset = 17.27;  // 約 17:16
+  var isDay = (hours >= sunrise && hours <= sunset);
+  var t = 0;
+
+  if (isDay) {
+    t = (hours - sunrise) / (sunset - sunrise);
+    card.style.backgroundImage = "linear-gradient(165deg, #27588c 0%, #1b3b63 58%, #102038 100%)";
+    bodyEl.className = "celestial-body";
+    glowEl.style.background = "radial-gradient(circle, rgba(255, 214, 102, 0.45) 0%, rgba(255, 159, 28, 0.14) 50%, transparent 74%)";
+    if (arcEl) arcEl.setAttribute("stroke", "rgba(255, 224, 145, 0.42)");
+    if (riseEl) riseEl.innerHTML = "日出 06:38";
+    if (setEl) setEl.innerHTML = "日落 17:16";
+    if (phaseEl) { phaseEl.innerHTML = "太陽軌道"; phaseEl.style.color = "rgba(255, 232, 168, 0.9)"; }
+  } else {
+    var nightHours = hours > sunset ? (hours - sunset) : (hours + 24 - sunset);
+    var nightSpan = 24 - (sunset - sunrise);
+    t = nightHours / nightSpan;
+    card.style.backgroundImage = "linear-gradient(165deg, #101c36 0%, #0d1629 58%, #070c17 100%)";
+    bodyEl.className = "celestial-body is-moon";
+    glowEl.style.background = "radial-gradient(circle, rgba(162, 206, 255, 0.34) 0%, rgba(88, 138, 235, 0.12) 50%, transparent 74%)";
+    if (arcEl) arcEl.setAttribute("stroke", "rgba(165, 205, 255, 0.28)");
+    if (riseEl) riseEl.innerHTML = "月升 17:16";
+    if (setEl) setEl.innerHTML = "月落 06:38";
+    if (phaseEl) { phaseEl.innerHTML = "月亮軌道"; phaseEl.style.color = "rgba(191, 220, 255, 0.85)"; }
+  }
+
+  if (t < 0) t = 0;
+  if (t > 1) t = 1;
+
+  var w = card.clientWidth || 640;
+  var h = card.clientHeight || 320;
+  // 二次貝茲弧線：起點 (0.07w, 0.82h)、控制點 (0.5w, 0.10h)、終點 (0.93w, 0.82h)
+  var p0x = w * 0.07, p0y = h * 0.82;
+  var p1x = w * 0.50, p1y = h * 0.10;
+  var p2x = w * 0.93, p2y = h * 0.82;
+  var inv = 1 - t;
+  var x = inv * inv * p0x + 2 * inv * t * p1x + t * t * p2x;
+  var y = inv * inv * p0y + 2 * inv * t * p1y + t * t * p2y;
+
+  var transformVal = "translate3d(" + Math.round(x) + "px," + Math.round(y) + "px,0)";
+  bodyEl.style.webkitTransform = transformVal;
+  bodyEl.style.transform = transformVal;
+  glowEl.style.webkitTransform = transformVal;
+  glowEl.style.transform = transformVal;
+}
 function getTaiwanHoliday(y, m, d) {
   var fixed = { "1-1": "元旦", "2-28": "和平紀念日", "4-4": "兒童節", "4-5": "清明節", "5-1": "勞動節", "10-10": "國慶日", "12-25": "行憲紀念日" };
   var lunarH = { "2027-02-05": "小年夜", "2027-02-06": "除夕", "2027-02-07": "春節初一", "2027-02-08": "春節初二", "2027-02-09": "春節初三", "2027-06-09": "端午節", "2027-09-15": "中秋節" };
@@ -366,6 +497,7 @@ function getTaiwanHoliday(y, m, d) {
 function updateClock() {
   var now = new Date(), h = now.getHours(), mVal = now.getMinutes();
   updateSkyByHour(h + mVal / 60);
+  updateClockCelestial(now);
   document.getElementById("hh").innerHTML = pad2(h);
   document.getElementById("mm").innerHTML = pad2(mVal);
   document.getElementById("ss").innerHTML = pad2(now.getSeconds());
