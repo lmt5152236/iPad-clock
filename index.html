@@ -40,4 +40,273 @@
   .flip-row { display: flex; align-items: center; justify-content: center; gap: 1vw; }
   .flip-card {
     position: relative; width: 18.5vw; height: 25vh; background-color: rgba(22, 22, 22, 0.94);
-    border: 1px solid #2e2e2e; border-
+    border: 1px solid #2e2e2e; border-radius: 18px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .flip-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background-color: rgba(0,0,0,0.78); }
+  .flip-num { font-size: 16.5vh; font-weight: 700; line-height: 1; color: #f5f5f5; }
+  .flip-colon { font-size: 12vh; font-weight: 700; line-height: 1; color: #777777; margin-bottom: 1.5vh; }
+
+  .bottom-row { display: flex; justify-content: space-between; width: 100%; height: 48vh; }
+  .card {
+    border-radius: 22px; padding: 1.8vh 2.2vw; width: 48.5%; height: 100%;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden; position: relative; z-index: 2;
+  }
+  .weather-card { background-color: #141c2b; border: 1px solid #2e3a4a; }
+  .weather-bg-fx { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; overflow: hidden; pointer-events: none; }
+  .weather-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  .weather-title { font-size: 2.2vh; color: rgba(255,255,255,0.82); }
+  .weather-body { display: flex; align-items: center; justify-content: space-between; }
+  .weather-temp { font-size: 12.6vh; font-weight: 600; line-height: 0.96; }
+  .weather-meta { display: flex; align-items: center; gap: 1.1vw; }
+  .weather-pop { font-size: 2.5vh; font-weight: 600; color: #9ad4ff; }
+  .weather-desc { font-size: 2.2vh; color: rgba(255,255,255,0.95); }
+  .w-icon { font-size: 9.6vh; line-height: 1; }
+
+  .week-forecast { display: flex; justify-content: space-between; gap: 0.45vw; margin-top: 0.6vh; padding-top: 0.7vh; border-top: 1px solid rgba(255,255,255,0.18); }
+  .wf-day { flex: 1; background: rgba(8,13,24,0.45); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 0.4vh 0.1vw; text-align: center; line-height: 1.2; }
+  .wf-label { font-size: 1.5vh; color: #cfd8e3; }
+  .wf-icon { font-size: 2.2vh; margin: 0.15vh 0; }
+  .wf-temp { font-size: 1.45vh; font-weight: 600; color: #ffffff; }
+  .wf-pop { font-size: 1.35vh; color: #9ad4ff; }
+
+  .sun-glow { position: absolute; top: -35px; right: -35px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(255,214,92,0.45) 0%, rgba(255,149,0,0.12) 55%, transparent 75%); border-radius: 50%; -webkit-animation: pulse 5s ease-in-out infinite alternate; animation: pulse 5s ease-in-out infinite alternate; }
+  @-webkit-keyframes pulse { 0% { -webkit-transform: scale(0.92); opacity: 0.72; } 100% { -webkit-transform: scale(1.18); opacity: 1; } }
+  @keyframes pulse { 0% { transform: scale(0.92); opacity: 0.72; } 100% { transform: scale(1.18); opacity: 1; } }
+  .cloud-drift { position: absolute; border-radius: 999px; background: rgba(255,255,255,0.14); -webkit-animation: drift linear infinite; animation: drift linear infinite; }
+  @-webkit-keyframes drift { 0% { -webkit-transform: translateX(-160px); } 100% { -webkit-transform: translateX(480px); } }
+  @keyframes drift { 0% { transform: translateX(-160px); } 100% { transform: translateX(480px); } }
+  .rain-drop { position: absolute; background: rgba(186,226,255,0.7); width: 2px; border-radius: 2px; -webkit-animation: fall linear infinite; animation: fall linear infinite; }
+  @-webkit-keyframes fall { 0% { -webkit-transform: translateY(-40px); opacity: 0; } 20% { opacity: 0.85; } 100% { -webkit-transform: translateY(320px); opacity: 0; } }
+  @keyframes fall { 0% { transform: translateY(-40px); opacity: 0; } 20% { opacity: 0.85; } 100% { transform: translateY(320px); opacity: 0; } }
+
+  .news-card {
+    background-color: rgba(255, 255, 255, 0.09);
+    background-image: linear-gradient(145deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.04) 45%, rgba(10,16,28,0.52) 100%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+  }
+  .news-header { position: relative; z-index: 3; font-size: 2.5vh; color: #c5cdd6; display: flex; justify-content: space-between; }
+  .news-viewport { position: relative; z-index: 3; flex: 1; margin: 1.4vh 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.16); border-bottom: 1px solid rgba(255,255,255,0.16); }
+  .marquee-track { display: block; -webkit-animation: scrollY 120s linear infinite; animation: scrollY 120s linear infinite; }
+  .news-item { font-size: 4.1vh; line-height: 1.32; font-weight: 600; padding: 1vh 0; border-bottom: 1px dashed rgba(255,255,255,0.16); }
+  .news-dot { color: #ff9f0a; margin-right: 1vw; }
+  @-webkit-keyframes scrollY { 0% { -webkit-transform: translate3d(0,0,0); } 100% { -webkit-transform: translate3d(0,-50%,0); } }
+  @keyframes scrollY { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(0,-50%,0); } }
+  .news-footer { position: relative; z-index: 3; font-size: 1.8vh; color: #a8b2bd; }
+</style>
+</head>
+<body>
+  <div class="sky-layer" id="sky-layer"></div>
+  <div class="top-clock">
+    <div id="date-str"><span id="solar-str">載入中...</span><span id="holiday-str"></span><span id="lunar-str"></span></div>
+    <div class="flip-row">
+      <div class="flip-card"><span class="flip-num" id="hh">00</span></div>
+      <div class="flip-colon">:</div>
+      <div class="flip-card"><span class="flip-num" id="mm">00</span></div>
+      <div class="flip-colon">:</div>
+      <div class="flip-card"><span class="flip-num" id="ss">00</span></div>
+    </div>
+  </div>
+  <div class="bottom-row">
+    <div class="card weather-card" id="w-card">
+      <div class="weather-bg-fx" id="w-fx-layer"></div>
+      <div class="weather-content">
+        <div class="weather-title">新北市板橋區 · 即時天氣</div>
+        <div class="weather-body">
+          <div class="weather-temp" id="temp">--°C</div>
+          <div class="weather-meta">
+            <div class="w-icon" id="w-icon">&#9729;</div>
+            <div class="weather-pop" id="rain-prob">降雨 --%</div>
+          </div>
+        </div>
+        <div class="weather-desc" id="weather-desc">更新氣象資料中...</div>
+        <div class="week-forecast" id="week-forecast"></div>
+      </div>
+    </div>
+    <div class="card news-card">
+      <div class="news-header"><span>即時新聞清單</span><span id="news-source">RSS</span></div>
+      <div class="news-viewport">
+        <div class="marquee-track" id="news-track">
+          <div class="news-item"><span class="news-dot">&#9679;</span>正在載入新聞摘要...</div>
+        </div>
+      </div>
+      <div class="news-footer" id="news-status">每 20 分鐘更新一次 · 120s 多行捲動</div>
+    </div>
+  </div>
+<script>
+window.onerror = function(msg, src, line) {
+  var s = document.getElementById("solar-str");
+  if (s) s.innerHTML = "ERR L" + line + ": " + msg;
+};
+var lastSkyMode = "";
+function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+function codeToEntity(code) {
+  if (code === 0) return "&#9728;";
+  if (code <= 3) return "&#9925;";
+  if (code <= 67 || (code >= 80 && code <= 82)) return "&#127783;";
+  return "&#9729;";
+}
+function codeToText(code) {
+  if (code === 0) return "晴朗";
+  if (code === 1) return "大致晴朗";
+  if (code === 2) return "局部多雲";
+  if (code === 3) return "陰天";
+  if (code === 45 || code === 48) return "起霧";
+  if (code >= 51 && code <= 57) return "毛毛雨";
+  if (code >= 61 && code <= 67) return "降雨";
+  if (code >= 71 && code <= 77) return "降雪";
+  if (code >= 80 && code <= 82) return "陣雨";
+  if (code >= 95) return "雷雨";
+  return "天氣代碼 " + code;
+}
+function renderStars(show) {
+  var layer = document.getElementById("sky-layer");
+  if (!layer) return;
+  layer.innerHTML = "";
+  if (!show) return;
+  for (var i = 0; i < 20; i++) {
+    var st = document.createElement("div");
+    st.className = "sky-star";
+    st.style.left = (Math.random() * 98) + "%";
+    st.style.top = (Math.random() * 60) + "%";
+    layer.appendChild(st);
+  }
+}
+function updateSkyByHour(h) {
+  var mode = "night";
+  if (h >= 5 && h < 7) mode = "dawn";
+  else if (h >= 7 && h < 16.5) mode = "day";
+  else if (h >= 16.5 && h < 19) mode = "dusk";
+  if (mode === lastSkyMode) return;
+  lastSkyMode = mode;
+  if (mode === "dawn") { document.body.style.backgroundImage = "linear-gradient(180deg, #1b2442 0%, #4b4b73 55%, #b87c6a 100%)"; renderStars(false); }
+  else if (mode === "day") { document.body.style.backgroundImage = "linear-gradient(180deg, #0d2b52 0%, #1c548a 58%, #3b7ea8 100%)"; renderStars(false); }
+  else if (mode === "dusk") { document.body.style.backgroundImage = "linear-gradient(180deg, #171b36 0%, #4a2c52 55%, #a85432 100%)"; renderStars(false); }
+  else { document.body.style.backgroundImage = "linear-gradient(180deg, #050811 0%, #0d1629 55%, #132238 100%)"; renderStars(true); }
+}
+function getTaiwanHoliday(y, m, d) {
+  var fixed = { "1-1": "元旦", "2-28": "和平紀念日", "4-4": "兒童節", "4-5": "清明節", "5-1": "勞動節", "10-10": "國慶日", "12-25": "行憲紀念日" };
+  var lunarH = { "2027-02-05": "小年夜", "2027-02-06": "除夕", "2027-02-07": "春節初一", "2027-02-08": "春節初二", "2027-02-09": "春節初三", "2027-06-09": "端午節", "2027-09-15": "中秋節" };
+  return lunarH[y + "-" + pad2(m) + "-" + pad2(d)] || fixed[m + "-" + d] || "";
+}
+function updateClock() {
+  var now = new Date(), h = now.getHours(), mVal = now.getMinutes();
+  updateSkyByHour(h + mVal / 60);
+  document.getElementById("hh").innerHTML = pad2(h);
+  document.getElementById("mm").innerHTML = pad2(mVal);
+  document.getElementById("ss").innerHTML = pad2(now.getSeconds());
+  var days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+  var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+  document.getElementById("solar-str").innerHTML = y + " 年 " + m + " 月 " + d + " 日 " + days[now.getDay()];
+  var holiday = getTaiwanHoliday(y, m, d);
+  document.getElementById("holiday-str").innerHTML = holiday ? "· " + holiday + " ·" : "·";
+  var lunarMap = { "2027-01-01": "農曆十一月廿四", "2027-01-02": "農曆十一月廿五" };
+  document.getElementById("lunar-str").innerHTML = lunarMap[y + "-" + pad2(m) + "-" + pad2(d)] || "";
+}
+function setWeatherTheme(code) {
+  var card = document.getElementById("w-card"), fx = document.getElementById("w-fx-layer"), icon = document.getElementById("w-icon");
+  if (!card || !fx || !icon) return;
+  fx.innerHTML = "";
+  if (code === 0) {
+    card.style.background = "linear-gradient(145deg, #1b345c 0%, #24528a 52%, #132238 100%)";
+    icon.innerHTML = "&#9728;";
+    var glow = document.createElement("div"); glow.className = "sun-glow"; fx.appendChild(glow);
+  } else if (code <= 3) {
+    card.style.background = "linear-gradient(145deg, #1a2d4c 0%, #2b3f5e 54%, #121b2b 100%)";
+    icon.innerHTML = "&#9925;";
+    for (var i = 0; i < 3; i++) {
+      var c = document.createElement("div"); c.className = "cloud-drift";
+      c.style.width = (130 + i * 45) + "px"; c.style.height = (48 + i * 16) + "px"; c.style.top = (12 + i * 24) + "%";
+      c.style.webkitAnimationDuration = (24 + i * 10) + "s"; c.style.animationDuration = (24 + i * 10) + "s";
+      fx.appendChild(c);
+    }
+  } else if (code <= 67 || (code >= 80 && code <= 82)) {
+    card.style.background = "linear-gradient(155deg, #101b29 0%, #1c3147 55%, #0b141f 100%)";
+    icon.innerHTML = "&#127783;";
+    for (var j = 0; j < 16; j++) {
+      var r = document.createElement("div"); r.className = "rain-drop";
+      r.style.left = (Math.random() * 98) + "%"; r.style.top = (Math.random() * -30) + "px";
+      r.style.height = (26 + Math.random() * 24) + "px";
+      r.style.webkitAnimationDuration = (0.6 + Math.random() * 0.5) + "s"; r.style.animationDuration = (0.6 + Math.random() * 0.5) + "s";
+      fx.appendChild(r);
+    }
+  } else {
+    card.style.background = "linear-gradient(145deg, #1a212b 0%, #27313d 55%, #10151c 100%)";
+    icon.innerHTML = "&#9729;";
+  }
+}
+function renderWeekForecast(daily) {
+  var box = document.getElementById("week-forecast");
+  if (!box || !daily || !daily.time) return;
+  var weekNames = ["日", "一", "二", "三", "四", "五", "六"];
+  var count = daily.time.length > 7 ? 7 : daily.time.length, html = "";
+  for (var i = 0; i < count; i++) {
+    var parts = daily.time[i].split("-"), label = i === 0 ? "今天" : daily.time[i];
+    if (i > 0 && parts.length === 3) {
+      var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      if (!isNaN(dt.getDay())) label = weekNames[dt.getDay()];
+    }
+    var wCode = (daily.weather_code && daily.weather_code[i] != null) ? daily.weather_code[i] : 3;
+    var tMax = (daily.temperature_2m_max && daily.temperature_2m_max[i] != null) ? Math.round(daily.temperature_2m_max[i]) : "--";
+    var tMin = (daily.temperature_2m_min && daily.temperature_2m_min[i] != null) ? Math.round(daily.temperature_2m_min[i]) : "--";
+    var popMax = (daily.precipitation_probability_max && daily.precipitation_probability_max[i] != null) ? daily.precipitation_probability_max[i] : "--";
+    html += "<div class='wf-day'><div class='wf-label'>" + label + "</div><div class='wf-icon'>" + codeToEntity(wCode) + "</div><div class='wf-temp'>" + tMin + "°/" + tMax + "°</div><div class='wf-pop'>" + popMax + "%</div></div>";
+  }
+  box.innerHTML = html;
+}
+function fetchWeather() {
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", "https://api.open-meteo.com/v1/forecast?latitude=25.01&longitude=121.46&current_weather=true&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei", true);
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4 && xhr.status === 200) {
+      try {
+        var data = JSON.parse(xhr.responseText), cw = data.current_weather, code = cw.weathercode;
+        document.getElementById("temp").innerHTML = Math.round(cw.temperature) + "°C";
+        document.getElementById("weather-desc").innerHTML = codeToText(code) + " · 風速 " + cw.windspeed + " km/h";
+        setWeatherTheme(code);
+        var probs = (data.hourly && data.hourly.precipitation_probability) || [], times = (data.hourly && data.hourly.time) || [], prefix = (cw.time || "").slice(0, 13), pop = "--";
+        for (var i = 0; i < times.length; i++) { if (times[i].indexOf(prefix) === 0 && probs[i] != null) { pop = probs[i]; break; } }
+        document.getElementById("rain-prob").innerHTML = "降雨 " + pop + "%";
+        renderWeekForecast(data.daily);
+      } catch (e) { document.getElementById("weather-desc").innerHTML = "氣象解析失敗"; }
+    }
+  };
+  xhr.send();
+}
+function renderNews(list, label) {
+  var html = "";
+  for (var i = 0; i < list.length; i++) html += "<div class='news-item'><span class='news-dot'>&#9679;</span>" + list[i] + "</div>";
+  document.getElementById("news-track").innerHTML = html + html;
+  document.getElementById("news-source").innerHTML = label;
+}
+function fetchNews() {
+  var fallback = ["桌面儀表板運作中", "板橋氣象同步中", "新聞來源未回應，顯示備援", "120s 多行捲動"];
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant"), true);
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4) {
+      if (xhr.status === 200) {
+        try {
+          var res = JSON.parse(xhr.responseText), list = [];
+          if (res && res.items) { for (var i = 0; i < res.items.length && list.length < 8; i++) if (res.items[i].title) list.push(res.items[i].title); }
+          if (list.length > 0) { renderNews(list, "Google 新聞"); document.getElementById("news-status").innerHTML = "已同步 · 120s"; return; }
+        } catch (e) {}
+      }
+      renderNews(fallback, "備援");
+      document.getElementById("news-status").innerHTML = "HTTP " + xhr.status + " · 120s";
+    }
+  };
+  xhr.send();
+}
+updateClock();
+fetchWeather();
+fetchNews();
+setInterval(updateClock, 1000);
+setInterval(fetchWeather, 1800000);
+setInterval(fetchNews, 1200000);
+</script>
+</body>
+</html>
