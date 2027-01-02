@@ -304,11 +304,9 @@
   }
   .news-header { position: relative; z-index: 3; font-size: 2.2vh; color: #c5cdd6; display: flex; justify-content: space-between; }
   .news-viewport { position: relative; z-index: 3; flex: 1; margin-top: 1vh; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.16); }
-  .marquee-track { display: block; -webkit-animation: scrollY 120s linear infinite; animation: scrollY 120s linear infinite; }
+  .marquee-track { display: block; will-change: transform; -webkit-transform: translate3d(0,0,0); transform: translate3d(0,0,0); }
   .news-item { font-size: 3.5vh; line-height: 1.3; font-weight: 600; padding: 0.85vh 0; border-bottom: 1px dashed rgba(255,255,255,0.16); }
   .news-dot { color: #ff9f0a; margin-right: 1vw; }
-  @-webkit-keyframes scrollY { 0% { -webkit-transform: translate3d(0,0,0); } 100% { -webkit-transform: translate3d(0,-50%,0); } }
-  @keyframes scrollY { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(0,-50%,0); } }
 </style>
 </head>
 <body>
@@ -375,7 +373,7 @@
     </div>
     <div class="card news-card">
       <div class="news-header"><span>即時新聞清單</span><span id="news-source">RSS</span></div>
-      <div class="news-viewport">
+      <div class="news-viewport" id="news-viewport">
         <div class="marquee-track" id="news-track">
           <div class="news-item"><span class="news-dot">&#9679;</span>正在載入新聞摘要...</div>
         </div>
@@ -388,6 +386,9 @@ window.onerror = function(msg, src, line) {
   if (s) s.innerHTML = "ERR L" + line + ": " + msg;
 };
 var lastSkyMode = "";
+var newsScrollPos = 0;
+var newsHalfHeight = 0;
+var newsScrollTimer = null;
 function pad2(n) { return n < 10 ? "0" + n : "" + n; }
 function codeToEntity(code) {
   if (code === 0) return "&#9728;";
@@ -657,28 +658,86 @@ function fetchOilPrice() {
   xhr.send();
   fetchOilForecast();
 }
+function startNewsTicker() {
+  if (newsScrollTimer) { clearInterval(newsScrollTimer); newsScrollTimer = null; }
+  var track = document.getElementById("news-track");
+  var viewport = document.getElementById("news-viewport");
+  if (!track || !viewport) return;
+  newsScrollPos = 0;
+  track.style.webkitTransform = "translate3d(0,0,0)";
+  track.style.transform = "translate3d(0,0,0)";
+  var totalH = track.scrollHeight || 0;
+  newsHalfHeight = totalH > 0 ? totalH / 2 : 0;
+  if (newsHalfHeight <= (viewport.clientHeight || 120)) return;
+  newsScrollTimer = setInterval(function() {
+    newsScrollPos += 0.65;
+    if (newsScrollPos >= newsHalfHeight) newsScrollPos = 0;
+    var val = "translate3d(0," + (-newsScrollPos).toFixed(2) + "px,0)";
+    track.style.webkitTransform = val;
+    track.style.transform = val;
+  }, 40);
+}
+function escapeHtml(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 function renderNews(list, label) {
   var html = "";
-  for (var i = 0; i < list.length; i++) html += "<div class='news-item'><span class='news-dot'>&#9679;</span>" + list[i] + "</div>";
-  document.getElementById("news-track").innerHTML = html + html;
-  document.getElementById("news-source").innerHTML = label;
+  for (var i = 0; i < list.length; i++) {
+    html += "<div class='news-item'><span class='news-dot'>&#9679;</span>" + escapeHtml(list[i]) + "</div>";
+  }
+  var track = document.getElementById("news-track");
+  if (track) track.innerHTML = html + html;
+  var srcEl = document.getElementById("news-source");
+  if (srcEl) srcEl.innerHTML = label;
+  setTimeout(startNewsTicker, 120);
 }
-function fetchNews() {
+function fetchNewsFallbackXml() {
   var fallback = ["桌面儀表板運作中", "板橋氣象同步中", "新聞來源未回應，顯示備援"];
+  var rssUrl = "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant";
   var xhr = new XMLHttpRequest();
-  xhr.open("GET", "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant"), true);
+  xhr.timeout = 8000;
+  xhr.open("GET", "https://api.allorigins.win/raw?url=" + encodeURIComponent(rssUrl), true);
   xhr.onreadystatechange = function() {
     if (xhr.readyState === 4) {
-      if (xhr.status === 200) {
+      if (xhr.status === 200 && xhr.responseText) {
         try {
-          var res = JSON.parse(xhr.responseText), list = [];
-          if (res && res.items) { for (var i = 0; i < res.items.length && list.length < 8; i++) if (res.items[i].title) list.push(res.items[i].title); }
-          if (list.length > 0) { renderNews(list, "Google 新聞"); return; }
+          var matches = xhr.responseText.match(/<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?<\/title>/g) || [];
+          var list = [];
+          for (var i = 1; i < matches.length && list.length < 8; i++) {
+            var title = matches[i].replace(/<\/?title>/g, "").replace(/^<!\[CDATA\[|\]\]>$/g, "").trim();
+            if (title && title.indexOf("Google 新聞") !== 0) list.push(title);
+          }
+          if (list.length > 0) { renderNews(list, "Google RSS"); return; }
         } catch (e) {}
       }
       renderNews(fallback, "備援");
     }
   };
+  xhr.ontimeout = function() { renderNews(fallback, "備援"); };
+  xhr.send();
+}
+function fetchNews() {
+  var rssUrl = "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant";
+  var xhr = new XMLHttpRequest();
+  xhr.timeout = 7000;
+  xhr.open("GET", "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rssUrl), true);
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4) {
+      if (xhr.status === 200) {
+        try {
+          var res = JSON.parse(xhr.responseText), list = [];
+          if (res && res.items) {
+            for (var i = 0; i < res.items.length && list.length < 8; i++) {
+              if (res.items[i].title) list.push(res.items[i].title);
+            }
+          }
+          if (list.length > 0) { renderNews(list, "Google 新聞"); return; }
+        } catch (e) {}
+      }
+      fetchNewsFallbackXml();
+    }
+  };
+  xhr.ontimeout = function() { fetchNewsFallbackXml(); };
   xhr.send();
 }
 updateClock();
