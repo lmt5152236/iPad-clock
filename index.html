@@ -49,8 +49,8 @@
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
   }
   #solar-str { font-size: 2.85vh; color: #e6edf7; }
-  #holiday-str { font-size: 2.85vh; color: #ff9f0a; font-weight: 600; margin: 0 0.6vw; }
-  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 2.85vh; color: #f6c453; margin-left: 0.25vw; }
+  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 2.85vh; color: #f6c453; margin-left: 0.55vw; }
+  #holiday-str { font-size: 2.85vh; color: #ff9f0a; font-weight: 600; margin-left: 0.55vw; }
 
   .clock-main-row {
     display: flex;
@@ -325,7 +325,7 @@
           <div class="orbit-label phase" id="orbit-phase">白天軌道</div>
           <div class="orbit-label set" id="orbit-set">日落 17:16</div>
         </div>
-        <div id="date-str"><span id="solar-str">載入中...</span><span id="holiday-str"></span><span id="lunar-str"></span></div>
+        <div id="date-str"><span id="solar-str">載入中...</span><span id="lunar-str"></span><span id="holiday-str"></span></div>
         <div class="flip-row">
           <div class="flip-card"><span class="flip-num" id="hh">00</span></div>
           <div class="flip-colon">:</div>
@@ -505,10 +505,11 @@ function updateClock() {
   var days = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
   var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
   document.getElementById("solar-str").innerHTML = y + " 年 " + m + " 月 " + d + " 日 " + days[now.getDay()];
-  var holiday = getTaiwanHoliday(y, m, d);
-  document.getElementById("holiday-str").innerHTML = holiday ? "· " + holiday + " ·" : "·";
   var lunarMap = { "2027-01-01": "農曆十一月廿四", "2027-01-02": "農曆十一月廿五" };
-  document.getElementById("lunar-str").innerHTML = lunarMap[y + "-" + pad2(m) + "-" + pad2(d)] || "";
+  var lunarText = lunarMap[y + "-" + pad2(m) + "-" + pad2(d)] || "";
+  var holiday = getTaiwanHoliday(y, m, d);
+  document.getElementById("lunar-str").innerHTML = lunarText ? "· " + lunarText : "";
+  document.getElementById("holiday-str").innerHTML = holiday ? "· " + holiday : "";
 }
 function setWeatherTheme(code) {
   var card = document.getElementById("w-card"), fx = document.getElementById("w-fx-layer"), icon = document.getElementById("w-icon");
