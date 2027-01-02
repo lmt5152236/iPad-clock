@@ -15,235 +15,29 @@
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 2.5vh 3.5vw;
-    transition: background-image 2s ease, background-color 2s ease;
   }
-  .sky-layer {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .sky-horizon {
-    position: absolute;
-    left: -10%; right: -10%; bottom: -22%;
-    height: 55%;
-    border-radius: 50%;
-    opacity: 0.45;
-    -webkit-transition: background 2s ease, opacity 2s ease;
-    transition: background 2s ease, opacity 2s ease;
-  }
+  .sky-layer { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .sky-star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.75);
-    -webkit-animation: twinkle 4s ease-in-out infinite alternate;
-    animation: twinkle 4s ease-in-out infinite alternate;
+    position: absolute; width: 2px; height: 2px; border-radius: 50%; background: rgba(255,255,255,0.75);
+    -webkit-animation: twinkle 4s ease-in-out infinite alternate; animation: twinkle 4s ease-in-out infinite alternate;
   }
-  @-webkit-keyframes twinkle {
-    0% { opacity: 0.2; }
-    100% { opacity: 0.9; }
-  }
-  @keyframes twinkle {
-    0% { opacity: 0.2; }
-    100% { opacity: 0.9; }
-  }
-  .top-clock, .bottom-row {
-    position: relative;
-    z-index: 2;
-  }
+  @-webkit-keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 0.9; } }
+  @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 0.9; } }
+
+  .top-clock, .bottom-row { position: relative; z-index: 2; }
   .top-clock { height: 45vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .flip-row { display: flex; align-items: center; justify-content: center; gap: 1vw; }
-  .flip-card {
-    position: relative; width: 18.5vw; height: 25vh; background-color: rgba(22, 22, 22, 0.94);
-    border: 1px solid #2e2e2e; border-radius: 18px; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .flip-card::after {
-    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px;
-    background-color: rgba(0, 0, 0, 0.78);
-  }
-  .flip-num { font-size: 16.5vh; font-weight: 700; line-height: 1; color: #f5f5f5; }
-  .flip-colon { font-size: 12vh; font-weight: 700; line-height: 1; color: #777777; margin-bottom: 1.5vh; }
   #date-str { font-size: 3.4vh; line-height: 1.25; color: #d8dee9; margin-bottom: 1.8vh; text-align: center; }
   #solar-str { font-size: 3.4vh; color: #d8dee9; }
   #holiday-str { font-size: 3.4vh; color: #ff9f0a; font-weight: 600; margin: 0 0.8vw; }
-  #lunar-str {
-    font-family: "DFXingKai-W5", "XingKai TC", "DFKai-SB", "BiauKai", "STKaiti", "Kaiti TC", serif;
-    font-size: 3.4vh; color: #f0b44c; margin-left: 0.4vw;
-  }
-  .bottom-row { display: flex; justify-content: space-between; width: 100%; height: 48vh; }
-  .card {
-    border-radius: 22px;
-    padding: 1.8vh 2.2vw;
-    width: 48.5%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
-    position: relative;
-    z-index: 2;
-  }
-  .weather-card {
-    background-color: #141414;
-    border: 1px solid #2e3a4a;
-    transition: background 1s ease;
-    background-size: 200% 200%;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 28px rgba(0, 0, 0, 0.35);
-  }
-  .weather-bg-fx {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 1; overflow: hidden; pointer-events: none; border-radius: 22px;
-  }
-  .weather-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-  .weather-title { font-size: 2.2vh; color: rgba(255,255,255,0.82); text-shadow: 0 1px 6px rgba(0,0,0,0.45); }
-  .weather-body { display: flex; align-items: center; justify-content: space-between; margin: 0.1vh 0; }
-  .weather-temp { font-size: 12.6vh; font-weight: 600; line-height: 0.96; letter-spacing: -0.02em; text-shadow: 0 3px 16px rgba(0,0,0,0.4); }
-  .weather-meta { display: flex; align-items: center; gap: 1.1vw; text-align: right; }
-  .weather-pop { font-size: 2.5vh; font-weight: 600; color: #9ad4ff; text-shadow: 0 1px 8px rgba(0,0,0,0.45); }
-  .weather-desc { font-size: 2.2vh; color: rgba(255,255,255,0.95); text-shadow: 0 1px 8px rgba(0,0,0,0.45); }
-  .w-icon { font-size: 9.6vh; line-height: 1; -webkit-filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35)); filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35)); }
-  .week-forecast {
-    display: flex;
-    justify-content: space-between;
-    gap: 0.45vw;
-    margin-top: 0.6vh;
-    padding-top: 0.7vh;
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
-  }
-  .wf-day {
-    flex: 1;
-    background: rgba(8, 13, 24, 0.44);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 10px;
-    padding: 0.42vh 0.15vw;
-    text-align: center;
-    line-height: 1.2;
-  }
-  .wf-label { font-size: 1.5vh; color: #cfd8e3; }
-  .wf-icon { font-size: 2.2vh; margin: 0.15vh 0; }
-  .wf-temp { font-size: 1.45vh; font-weight: 600; color: #ffffff; }
-  .wf-pop { font-size: 1.35vh; color: #9ad4ff; }
+  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 3.4vh; color: #f0b44c; margin-left: 0.4vw; }
 
-  .sun-glow {
-    position: absolute; top: -35px; right: -35px; width: 240px; height: 240px;
-    background: radial-gradient(circle, rgba(255, 214, 92, 0.48) 0%, rgba(255, 149, 0, 0.16) 52%, transparent 76%);
-    border-radius: 50%;
-    -webkit-animation: pulse 5s ease-in-out infinite alternate;
-    animation: pulse 5s ease-in-out infinite alternate;
-  }
-  .sun-halo {
-    position: absolute; top: -80px; right: -80px; width: 340px; height: 340px;
-    background: radial-gradient(circle, rgba(255, 198, 92, 0.22) 0%, rgba(255, 140, 0, 0.06) 55%, transparent 75%);
-    border-radius: 50%;
-    -webkit-animation: pulse 8s ease-in-out infinite alternate-reverse;
-    animation: pulse 8s ease-in-out infinite alternate-reverse;
-  }
-  @-webkit-keyframes pulse { 0% { -webkit-transform: scale(0.92); opacity: 0.72; } 100% { -webkit-transform: scale(1.18); opacity: 1; } }
-  @keyframes pulse { 0% { transform: scale(0.92); opacity: 0.72; } 100% { transform: scale(1.18); opacity: 1; } }
-
-  .cloud-drift {
-    position: absolute; border-radius: 999px;
-    -webkit-animation: drift linear infinite;
-    animation: drift linear infinite;
-  }
-  .cloud-back {
-    background: linear-gradient(180deg, rgba(210, 228, 255, 0.16), rgba(120, 148, 188, 0.04));
-    box-shadow: inset 0 1px 8px rgba(255,255,255,0.14);
-  }
-  .cloud-front {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(180, 202, 230, 0.05));
-    box-shadow: inset 0 1px 10px rgba(255,255,255,0.2);
-  }
-  @-webkit-keyframes drift { 0% { -webkit-transform: translateX(-180px); } 100% { -webkit-transform: translateX(520px); } }
-  @keyframes drift { 0% { transform: translateX(-180px); } 100% { transform: translateX(520px); } }
-
-  .rain-drop {
-    position: absolute;
-    background: linear-gradient(180deg, rgba(186, 226, 255, 0), rgba(186, 226, 255, 0.78));
-    width: 2px; border-radius: 2px; opacity: 0.8;
-    -webkit-animation: fall linear infinite;
-    animation: fall linear infinite;
-  }
-  .rain-ripple {
-    position: absolute; bottom: 0; left: -10%; right: -10%; height: 34%;
-    background: linear-gradient(180deg, transparent 0%, rgba(92, 164, 224, 0.18) 65%, rgba(154, 212, 255, 0.26) 100%);
-    -webkit-animation: ripple 3.2s ease-in-out infinite alternate;
-    animation: ripple 3.2s ease-in-out infinite alternate;
-  }
-  @-webkit-keyframes ripple { 0% { opacity: 0.45; } 100% { opacity: 0.95; } }
-  @keyframes ripple { 0% { opacity: 0.45; } 100% { opacity: 0.95; } }
-  @-webkit-keyframes fall {
-    0% { -webkit-transform: translate3d(0, -50px, 0) skewX(-12deg); opacity: 0; }
-    20% { opacity: 0.85; }
-    100% { -webkit-transform: translate3d(-42px, 340px, 0) skewX(-12deg); opacity: 0; }
-  }
-  @keyframes fall {
-    0% { transform: translate3d(0, -50px, 0) skewX(-12deg); opacity: 0; }
-    20% { opacity: 0.85; }
-    100% { transform: translate3d(-42px, 340px, 0) skewX(-12deg); opacity: 0; }
-  }
-  .mist-band {
-    position: absolute; left: -15%; right: -15%; height: 48%;
-    background: radial-gradient(ellipse at center, rgba(215, 228, 242, 0.18) 0%, transparent 72%);
-    -webkit-animation: mistMove 9s ease-in-out infinite alternate;
-    animation: mistMove 9s ease-in-out infinite alternate;
-  }
-  @-webkit-keyframes mistMove { 0% { -webkit-transform: translateX(-24px); } 100% { -webkit-transform: translateX(24px); } }
-  @keyframes mistMove { 0% { transform: translateX(-24px); } 100% { transform: translateX(24px); } }
-
-  .news-card {
-    background-color: rgba(255, 255, 255, 0.08);
-    background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(10, 16, 28, 0.52) 100%);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 14px 32px rgba(0, 0, 0, 0.38);
-  }
-  .news-card::before {
-    content: "";
-    position: absolute;
-    top: -35%;
-    left: -25%;
-    width: 95%;
-    height: 75%;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 65%, transparent 100%);
-    -webkit-transform: rotate(-14deg);
-    transform: rotate(-14deg);
-    pointer-events: none;
-    z-index: 2;
-  }
-  .news-header { position: relative; z-index: 3; font-size: 2.5vh; color: #c5cdd6; display: flex; justify-content: space-between; }
-  .news-viewport { position: relative; z-index: 3; flex: 1; margin: 1.4vh 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.16); border-bottom: 1px solid rgba(255,255,255,0.16); }
-  .marquee-track { display: block; -webkit-animation: scrollY 120s linear infinite; animation: scrollY 120s linear infinite; }
-  .news-item { font-size: 4.1vh; line-height: 1.32; font-weight: 600; padding: 1vh 0; border-bottom: 1px dashed rgba(255,255,255,0.16); }
-  .news-dot { color: #ff9f0a; margin-right: 1vw; }
-  @-webkit-keyframes scrollY { 0% { -webkit-transform: translate3d(0,0,0); } 100% { -webkit-transform: translate3d(0,-50%,0); } }
-  @keyframes scrollY { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(0,-50%,0); } }
-  .news-footer { position: relative; z-index: 3; font-size: 1.8vh; color: #a8b2bd; }
-</style>
-</head>
-<body>
-  <div class="sky-layer" id="sky-layer">
-    <div class="sky-horizon" id="sky-horizon"></div>
-  </div>
-  <div class="top-clock">
-    <div id="date-str">
-      <span id="solar-str">JS 尚未執行</span>
-      <span id="holiday-str"></span>
-      <span id="lunar-str"></span>
-    </div>
-    <div class="flip-row">
-      <div class="flip-card"><span class="flip-num" id="hh">00</span></div>
-      <div class="flip-colon">:</div>
-      <div class="flip-card"><span class="flip-num" id="mm">
+  .flip-row { display: flex; align-items: center; justify-content: center; gap: 1vw; }
+  .flip-card {
+    position: relative; width: 18.5vw; height: 25vh; background-color: rgba(22, 22, 22, 0.94);
+    border: 1px solid #2e2e2e; border-
