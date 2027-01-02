@@ -20,7 +20,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 2.5vh 3.5vw;
+    padding: 3vh 3.5vw;
   }
   .sky-layer { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .sky-star {
@@ -31,11 +31,11 @@
   @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 0.9; } }
 
   .top-clock, .bottom-row { position: relative; z-index: 2; width: 100%; }
-  .top-clock { height: 45vh; display: flex; flex-direction: column; justify-content: space-between; }
-  #date-str { font-size: 3.1vh; line-height: 1.2; color: #d8dee9; text-align: left; padding-left: 0.4vw; }
-  #solar-str { font-size: 3.1vh; color: #d8dee9; }
-  #holiday-str { font-size: 3.1vh; color: #ff9f0a; font-weight: 600; margin: 0 0.7vw; }
-  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 3.1vh; color: #f0b44c; margin-left: 0.3vw; }
+  .top-clock { height: 40vh; display: flex; flex-direction: column; justify-content: space-between; }
+  #date-str { font-size: 3vh; line-height: 1.2; color: #d8dee9; text-align: left; padding-left: 0.4vw; }
+  #solar-str { font-size: 3vh; color: #d8dee9; }
+  #holiday-str { font-size: 3vh; color: #ff9f0a; font-weight: 600; margin: 0 0.7vw; }
+  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 3vh; color: #f0b44c; margin-left: 0.3vw; }
 
   .clock-main-row {
     display: flex;
@@ -43,13 +43,13 @@
     align-items: stretch;
     width: 100%;
     flex: 1;
-    margin-top: 1.1vh;
+    margin-top: 1.2vh;
   }
   .clock-card {
     width: 65.5%;
     height: 100%;
     border-radius: 22px;
-    padding: 1.6vh 2vw;
+    padding: 1.6vh 1.8vw;
     background-color: rgba(20, 26, 38, 0.86);
     background-image: linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 50%, rgba(8,13,24,0.58) 100%);
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -60,15 +60,15 @@
     overflow: hidden;
     position: relative;
   }
-  .flip-row { display: flex; align-items: center; justify-content: center; gap: 1vw; width: 100%; }
+  .flip-row { display: flex; align-items: center; justify-content: center; gap: 0.8vw; width: 100%; }
   .flip-card {
-    position: relative; width: 28%; height: 30vh; background-color: rgba(16, 18, 24, 0.94);
+    position: relative; width: 27%; height: 24vh; background-color: rgba(16, 18, 24, 0.94);
     border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
   }
   .flip-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background-color: rgba(0,0,0,0.78); }
-  .flip-num { font-size: 18.5vh; font-weight: 700; line-height: 1; color: #f5f5f5; }
-  .flip-colon { font-size: 12vh; font-weight: 700; line-height: 1; color: #8c9ba5; margin-bottom: 1.2vh; }
+  .flip-num { font-size: 13.5vh; font-weight: 700; line-height: 1; color: #f5f5f5; }
+  .flip-colon { font-size: 8.5vh; font-weight: 700; line-height: 1; color: #8c9ba5; margin-bottom: 1vh; }
 
   .oil-card {
     width: 31.5%;
@@ -94,25 +94,25 @@
   .oil-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
   .oil-header {
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 2.1vh; color: rgba(255,255,255,0.85);
+    font-size: 2vh; color: rgba(255,255,255,0.85);
   }
-  .oil-badge { color: #ffbe4d; font-weight: 600; font-size: 1.8vh; }
-  .oil-main { display: flex; align-items: baseline; justify-content: space-between; margin: 0.4vh 0; }
-  .oil-main-label { font-size: 2.4vh; color: #f5d7a1; font-weight: 600; }
-  .oil-main-price { font-size: 8.4vh; font-weight: 700; line-height: 1; color: #ffffff; }
-  .oil-main-unit { font-size: 2.1vh; color: #d8c6a8; margin-left: 4px; }
+  .oil-badge { color: #ffbe4d; font-weight: 600; font-size: 1.7vh; }
+  .oil-main { display: flex; align-items: baseline; justify-content: space-between; margin: 0.3vh 0; }
+  .oil-main-label { font-size: 2.2vh; color: #f5d7a1; font-weight: 600; }
+  .oil-main-price { font-size: 7.4vh; font-weight: 700; line-height: 1; color: #ffffff; }
+  .oil-main-unit { font-size: 2vh; color: #d8c6a8; margin-left: 4px; }
   .oil-sub-grid {
     display: flex; justify-content: space-between; gap: 0.6vw;
-    padding-top: 1vh; border-top: 1px solid rgba(255,255,255,0.16);
+    padding-top: 0.9vh; border-top: 1px solid rgba(255,255,255,0.16);
   }
   .oil-sub-item {
     flex: 1; background: rgba(10, 14, 22, 0.48); border: 1px solid rgba(255,255,255,0.13);
-    border-radius: 12px; padding: 0.7vh 0.2vw; text-align: center; line-height: 1.25;
+    border-radius: 12px; padding: 0.65vh 0.2vw; text-align: center; line-height: 1.25;
   }
-  .oil-sub-name { font-size: 1.65vh; color: #cfd8e3; }
-  .oil-sub-val { font-size: 2.3vh; font-weight: 700; color: #ffffff; margin-top: 0.2vh; }
+  .oil-sub-name { font-size: 1.6vh; color: #cfd8e3; }
+  .oil-sub-val { font-size: 2.2vh; font-weight: 700; color: #ffffff; margin-top: 0.2vh; }
 
-  .bottom-row { display: flex; justify-content: space-between; width: 100%; height: 48vh; }
+  .bottom-row { display: flex; justify-content: space-between; width: 100%; height: 49vh; }
   .card {
     border-radius: 22px; padding: 1.8vh 2.2vw; width: 48.5%; height: 100%;
     display: flex; flex-direction: column; justify-content: space-between;
