@@ -70,15 +70,18 @@
   .flip-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background-color: rgba(0,0,0,0.78); }
   .flip-num {
     display: inline-block;
-    font-size: 24.5vh; font-weight: 700; line-height: 1; color: #f5f5f5;
+    font-size: 19.5vh; font-weight: 700; line-height: 0.9; color: #f5f5f5;
     font-stretch: condensed;
+    font-variant-numeric: tabular-nums;
     letter-spacing: -0.04em;
-    -webkit-transform: scaleX(0.76) scaleY(1.06);
-    transform: scaleX(0.76) scaleY(1.06);
+    max-width: 100%;
+    max-height: 100%;
+    -webkit-transform: scaleX(0.76) scaleY(1.04);
+    transform: scaleX(0.76) scaleY(1.04);
     -webkit-transform-origin: center center;
     transform-origin: center center;
   }
-  .flip-colon { font-size: 13.5vh; font-weight: 700; line-height: 1; color: #8c9ba5; margin-bottom: 1.4vh; }
+  .flip-colon { font-size: 13vh; font-weight: 700; line-height: 1; color: #8c9ba5; margin-bottom: 1.4vh; }
 
   .oil-card {
     width: 31.5%;
