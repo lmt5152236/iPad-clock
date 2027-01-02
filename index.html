@@ -20,7 +20,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 3vh 3.5vw;
+    padding: 2.6vh 3.5vw;
   }
   .sky-layer { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .sky-star {
@@ -31,11 +31,11 @@
   @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 0.9; } }
 
   .top-clock, .bottom-row { position: relative; z-index: 2; width: 100%; }
-  .top-clock { height: 40vh; display: flex; flex-direction: column; justify-content: space-between; }
-  #date-str { font-size: 3vh; line-height: 1.2; color: #d8dee9; text-align: left; padding-left: 0.4vw; }
-  #solar-str { font-size: 3vh; color: #d8dee9; }
-  #holiday-str { font-size: 3vh; color: #ff9f0a; font-weight: 600; margin: 0 0.7vw; }
-  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 3vh; color: #f0b44c; margin-left: 0.3vw; }
+  .top-clock { height: 51.5%; display: flex; flex-direction: column; justify-content: space-between; }
+  #date-str { font-size: 3.1vh; line-height: 1.2; color: #d8dee9; text-align: left; padding-left: 0.4vw; }
+  #solar-str { font-size: 3.1vh; color: #d8dee9; }
+  #holiday-str { font-size: 3.1vh; color: #ff9f0a; font-weight: 600; margin: 0 0.7vw; }
+  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 3.1vh; color: #f0b44c; margin-left: 0.3vw; }
 
   .clock-main-row {
     display: flex;
@@ -49,7 +49,7 @@
     width: 65.5%;
     height: 100%;
     border-radius: 22px;
-    padding: 1.6vh 1.8vw;
+    padding: 1.8vh 1.8vw;
     background-color: rgba(20, 26, 38, 0.86);
     background-image: linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 50%, rgba(8,13,24,0.58) 100%);
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -62,19 +62,19 @@
   }
   .flip-row { display: flex; align-items: center; justify-content: center; gap: 0.8vw; width: 100%; }
   .flip-card {
-    position: relative; width: 27%; height: 24vh; background-color: rgba(16, 18, 24, 0.94);
+    position: relative; width: 27%; height: 29vh; background-color: rgba(16, 18, 24, 0.94);
     border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
   }
   .flip-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background-color: rgba(0,0,0,0.78); }
-  .flip-num { font-size: 13.5vh; font-weight: 700; line-height: 1; color: #f5f5f5; }
-  .flip-colon { font-size: 8.5vh; font-weight: 700; line-height: 1; color: #8c9ba5; margin-bottom: 1vh; }
+  .flip-num { font-size: 16vh; font-weight: 700; line-height: 1; color: #f5f5f5; }
+  .flip-colon { font-size: 10vh; font-weight: 700; line-height: 1; color: #8c9ba5; margin-bottom: 1vh; }
 
   .oil-card {
     width: 31.5%;
     height: 100%;
     border-radius: 22px;
-    padding: 1.6vh 1.8vw;
+    padding: 1.8vh 1.8vw;
     background-color: #1b1917;
     background-image: linear-gradient(145deg, #3a2a18 0%, #241d19 54%, #121722 100%);
     border: 1px solid #4d3d2b;
@@ -86,7 +86,7 @@
     position: relative;
   }
   .oil-glow {
-    position: absolute; top: -45px; right: -45px; width: 210px; height: 210px;
+    position: absolute; top: -45px; right: -45px; width: 220px; height: 220px;
     background: radial-gradient(circle, rgba(255, 179, 64, 0.36) 0%, rgba(255, 140, 0, 0.08) 55%, transparent 76%);
     border-radius: 50%; pointer-events: none; z-index: 1;
     -webkit-animation: pulse 6s ease-in-out infinite alternate; animation: pulse 6s ease-in-out infinite alternate;
@@ -94,27 +94,27 @@
   .oil-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
   .oil-header {
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 2vh; color: rgba(255,255,255,0.85);
+    font-size: 2.1vh; color: rgba(255,255,255,0.85);
   }
-  .oil-badge { color: #ffbe4d; font-weight: 600; font-size: 1.7vh; }
-  .oil-main { display: flex; align-items: baseline; justify-content: space-between; margin: 0.3vh 0; }
-  .oil-main-label { font-size: 2.2vh; color: #f5d7a1; font-weight: 600; }
-  .oil-main-price { font-size: 7.4vh; font-weight: 700; line-height: 1; color: #ffffff; }
-  .oil-main-unit { font-size: 2vh; color: #d8c6a8; margin-left: 4px; }
+  .oil-badge { color: #ffbe4d; font-weight: 600; font-size: 1.8vh; }
+  .oil-main { display: flex; align-items: baseline; justify-content: space-between; margin: 0.4vh 0; }
+  .oil-main-label { font-size: 2.4vh; color: #f5d7a1; font-weight: 600; }
+  .oil-main-price { font-size: 8.8vh; font-weight: 700; line-height: 1; color: #ffffff; }
+  .oil-main-unit { font-size: 2.2vh; color: #d8c6a8; margin-left: 4px; }
   .oil-sub-grid {
     display: flex; justify-content: space-between; gap: 0.6vw;
-    padding-top: 0.9vh; border-top: 1px solid rgba(255,255,255,0.16);
+    padding-top: 1vh; border-top: 1px solid rgba(255,255,255,0.16);
   }
   .oil-sub-item {
     flex: 1; background: rgba(10, 14, 22, 0.48); border: 1px solid rgba(255,255,255,0.13);
-    border-radius: 12px; padding: 0.65vh 0.2vw; text-align: center; line-height: 1.25;
+    border-radius: 12px; padding: 0.85vh 0.2vw; text-align: center; line-height: 1.25;
   }
-  .oil-sub-name { font-size: 1.6vh; color: #cfd8e3; }
-  .oil-sub-val { font-size: 2.2vh; font-weight: 700; color: #ffffff; margin-top: 0.2vh; }
+  .oil-sub-name { font-size: 1.7vh; color: #cfd8e3; }
+  .oil-sub-val { font-size: 2.4vh; font-weight: 700; color: #ffffff; margin-top: 0.2vh; }
 
-  .bottom-row { display: flex; justify-content: space-between; width: 100%; height: 49vh; }
+  .bottom-row { display: flex; justify-content: space-between; width: 100%; height: 38.5%; }
   .card {
-    border-radius: 22px; padding: 1.8vh 2.2vw; width: 48.5%; height: 100%;
+    border-radius: 22px; padding: 1.5vh 2vw; width: 48.5%; height: 100%;
     display: flex; flex-direction: column; justify-content: space-between;
     overflow: hidden; position: relative; z-index: 2;
   }
@@ -124,20 +124,20 @@
   }
   .weather-bg-fx { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; overflow: hidden; pointer-events: none; }
   .weather-content { position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-  .weather-title { font-size: 2.2vh; color: rgba(255,255,255,0.82); }
+  .weather-title { font-size: 2vh; color: rgba(255,255,255,0.82); }
   .weather-body { display: flex; align-items: center; justify-content: space-between; }
-  .weather-temp { font-size: 12.6vh; font-weight: 600; line-height: 0.96; }
-  .weather-meta { display: flex; align-items: center; gap: 1.1vw; }
-  .weather-pop { font-size: 2.5vh; font-weight: 600; color: #9ad4ff; }
-  .weather-desc { font-size: 2.2vh; color: rgba(255,255,255,0.95); }
-  .w-icon { font-size: 9.6vh; line-height: 1; }
+  .weather-temp { font-size: 10.4vh; font-weight: 600; line-height: 0.96; }
+  .weather-meta { display: flex; align-items: center; gap: 1vw; }
+  .weather-pop { font-size: 2.2vh; font-weight: 600; color: #9ad4ff; }
+  .weather-desc { font-size: 2vh; color: rgba(255,255,255,0.95); }
+  .w-icon { font-size: 7.8vh; line-height: 1; }
 
-  .week-forecast { display: flex; justify-content: space-between; gap: 0.45vw; margin-top: 0.6vh; padding-top: 0.7vh; border-top: 1px solid rgba(255,255,255,0.18); }
-  .wf-day { flex: 1; background: rgba(8,13,24,0.45); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 0.4vh 0.1vw; text-align: center; line-height: 1.2; }
-  .wf-label { font-size: 1.5vh; color: #cfd8e3; }
-  .wf-icon { font-size: 2.2vh; margin: 0.15vh 0; }
-  .wf-temp { font-size: 1.45vh; font-weight: 600; color: #ffffff; }
-  .wf-pop { font-size: 1.35vh; color: #9ad4ff; }
+  .week-forecast { display: flex; justify-content: space-between; gap: 0.45vw; margin-top: 0.4vh; padding-top: 0.55vh; border-top: 1px solid rgba(255,255,255,0.18); }
+  .wf-day { flex: 1; background: rgba(8,13,24,0.45); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 0.3vh 0.1vw; text-align: center; line-height: 1.15; }
+  .wf-label { font-size: 1.35vh; color: #cfd8e3; }
+  .wf-icon { font-size: 1.95vh; margin: 0.1vh 0; }
+  .wf-temp { font-size: 1.3vh; font-weight: 600; color: #ffffff; }
+  .wf-pop { font-size: 1.2vh; color: #9ad4ff; }
 
   .sun-glow { position: absolute; top: -35px; right: -35px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(255,214,92,0.45) 0%, rgba(255,149,0,0.12) 55%, transparent 75%); border-radius: 50%; -webkit-animation: pulse 5s ease-in-out infinite alternate; animation: pulse 5s ease-in-out infinite alternate; }
   @-webkit-keyframes pulse { 0% { -webkit-transform: scale(0.92); opacity: 0.72; } 100% { -webkit-transform: scale(1.18); opacity: 1; } }
@@ -156,10 +156,10 @@
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.26);
   }
-  .news-header { position: relative; z-index: 3; font-size: 2.5vh; color: #c5cdd6; display: flex; justify-content: space-between; }
-  .news-viewport { position: relative; z-index: 3; flex: 1; margin-top: 1.4vh; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.16); }
+  .news-header { position: relative; z-index: 3; font-size: 2.2vh; color: #c5cdd6; display: flex; justify-content: space-between; }
+  .news-viewport { position: relative; z-index: 3; flex: 1; margin-top: 1vh; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.16); }
   .marquee-track { display: block; -webkit-animation: scrollY 120s linear infinite; animation: scrollY 120s linear infinite; }
-  .news-item { font-size: 4.1vh; line-height: 1.32; font-weight: 600; padding: 1vh 0; border-bottom: 1px dashed rgba(255,255,255,0.16); }
+  .news-item { font-size: 3.4vh; line-height: 1.28; font-weight: 600; padding: 0.8vh 0; border-bottom: 1px dashed rgba(255,255,255,0.16); }
   .news-dot { color: #ff9f0a; margin-right: 1vw; }
   @-webkit-keyframes scrollY { 0% { -webkit-transform: translate3d(0,0,0); } 100% { -webkit-transform: translate3d(0,-50%,0); } }
   @keyframes scrollY { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(0,-50%,0); } }
