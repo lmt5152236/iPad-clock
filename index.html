@@ -37,20 +37,20 @@
     position: relative;
     z-index: 3;
     width: 100%;
-    font-size: 2.95vh;
-    line-height: 1.15;
+    font-size: 2.85vh;
+    line-height: 1.1;
     color: #e6edf7;
     text-align: left;
-    padding: 0.2vh 0.6vw 0.6vh 0.6vw;
+    padding: 0.1vh 0.5vw 0.45vh 0.5vw;
     border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
   }
-  #solar-str { font-size: 2.95vh; color: #e6edf7; }
-  #holiday-str { font-size: 2.95vh; color: #ff9f0a; font-weight: 600; margin: 0 0.6vw; }
-  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 2.95vh; color: #f6c453; margin-left: 0.25vw; }
+  #solar-str { font-size: 2.85vh; color: #e6edf7; }
+  #holiday-str { font-size: 2.85vh; color: #ff9f0a; font-weight: 600; margin: 0 0.6vw; }
+  #lunar-str { font-family: "DFKai-SB", "BiauKai", "Kaiti TC", serif; font-size: 2.85vh; color: #f6c453; margin-left: 0.25vw; }
 
   .clock-main-row {
     display: flex;
@@ -63,7 +63,7 @@
     width: 65.5%;
     height: 100%;
     border-radius: 22px;
-    padding: 1.1vh 1.2vw 1.2vh 1.2vw;
+    padding: 0.7vh 0.8vw 0.8vh 0.8vw;
     background-color: #121c30;
     background-image: linear-gradient(165deg, #1b2f52 0%, #121d33 58%, #0b111e 100%);
     border: 1px solid rgba(255, 255, 255, 0.22);
@@ -121,14 +121,14 @@
   }
   .orbit-label {
     position: absolute;
-    bottom: 1.1vh;
-    font-size: 1.55vh;
+    bottom: 0.45vh;
+    font-size: 1.35vh;
     color: rgba(226, 236, 250, 0.72);
     letter-spacing: 0.04em;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
   }
-  .orbit-label.rise { left: 1.4vw; }
-  .orbit-label.set { right: 1.4vw; }
+  .orbit-label.rise { left: 1.2vw; }
+  .orbit-label.set { right: 1.2vw; }
   .orbit-label.phase { left: 50%; -webkit-transform: translateX(-50%); transform: translateX(-50%); color: rgba(255, 226, 158, 0.85); }
 
   .flip-row {
@@ -137,14 +137,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75vw;
+    gap: 0.55vw;
     width: 100%;
     flex: 1;
     min-height: 0;
-    margin-top: 0.8vh;
+    margin-top: 0.35vh;
+    margin-bottom: 1.9vh;
   }
   .flip-card {
-    position: relative; flex: 0 0 27.6%; height: 100%; max-height: 29vh;
+    position: relative; flex: 0 0 29.2%; height: 100%;
     background-color: rgba(13, 17, 24, 0.76);
     border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; overflow: hidden;
   }
@@ -161,18 +162,18 @@
     z-index: 1;
     white-space: nowrap;
     text-align: center;
-    font-size: 15.5vh; font-weight: 700; line-height: 1; color: #f5f5f5;
+    font-size: 21.5vh; font-weight: 700; line-height: 1; color: #f5f5f5;
     font-stretch: condensed;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
-    -webkit-transform: translate(-50%, -50%) scaleX(0.74) scaleY(1.04);
-    transform: translate(-50%, -50%) scaleX(0.74) scaleY(1.04);
+    -webkit-transform: translate(-50%, -50%) scaleX(0.72) scaleY(1.08);
+    transform: translate(-50%, -50%) scaleX(0.72) scaleY(1.08);
     -webkit-transform-origin: center center;
     transform-origin: center center;
   }
   .flip-colon {
     display: flex; align-items: center; justify-content: center; height: 100%;
-    font-size: 10.5vh; font-weight: 700; line-height: 1; color: #e2e8f0; margin-bottom: 0;
+    font-size: 12.5vh; font-weight: 700; line-height: 1; color: #e2e8f0; margin-bottom: 0;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
   }
 
@@ -443,8 +444,8 @@ function updateClockCelestial(now) {
   if (!card || !bodyEl || !glowEl) return;
 
   var hours = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
-  var sunrise = 6.63; // 約 06:38
-  var sunset = 17.27;  // 約 17:16
+  var sunrise = 6.63;
+  var sunset = 17.27;
   var isDay = (hours >= sunrise && hours <= sunset);
   var t = 0;
 
@@ -475,7 +476,6 @@ function updateClockCelestial(now) {
 
   var w = card.clientWidth || 640;
   var h = card.clientHeight || 320;
-  // 二次貝茲弧線：起點 (0.07w, 0.82h)、控制點 (0.5w, 0.10h)、終點 (0.93w, 0.82h)
   var p0x = w * 0.07, p0y = h * 0.82;
   var p1x = w * 0.50, p1y = h * 0.10;
   var p2x = w * 0.93, p2y = h * 0.82;
