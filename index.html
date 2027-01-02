@@ -50,7 +50,7 @@
     width: 65.5%;
     height: 100%;
     border-radius: 22px;
-    padding: 1vh 1vw;
+    padding: 1vh 1.2vw;
     background-color: rgba(20, 26, 38, 0.86);
     background-image: linear-gradient(145deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 50%, rgba(8,13,24,0.58) 100%);
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -61,15 +61,24 @@
     overflow: hidden;
     position: relative;
   }
-  .flip-row { display: flex; align-items: center; justify-content: center; gap: 0.45vw; width: 100%; }
+  .flip-row { display: flex; align-items: center; justify-content: center; gap: 0.75vw; width: 100%; }
   .flip-card {
-    position: relative; width: 29.2%; height: 37vh; background-color: rgba(16, 18, 24, 0.94);
-    border: 1px solid rgba(255,255,255,0.14); border-radius: 20px; overflow: hidden;
+    position: relative; width: 27.6%; height: 37vh; background-color: rgba(16, 18, 24, 0.94);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
   }
   .flip-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background-color: rgba(0,0,0,0.78); }
-  .flip-num { font-size: 23.5vh; font-weight: 700; line-height: 1; color: #f5f5f5; letter-spacing: -0.02em; }
-  .flip-colon { font-size: 14vh; font-weight: 700; line-height: 1; color: #8c9ba5; margin-bottom: 1.4vh; }
+  .flip-num {
+    display: inline-block;
+    font-size: 24.5vh; font-weight: 700; line-height: 1; color: #f5f5f5;
+    font-stretch: condensed;
+    letter-spacing: -0.04em;
+    -webkit-transform: scaleX(0.76) scaleY(1.06);
+    transform: scaleX(0.76) scaleY(1.06);
+    -webkit-transform-origin: center center;
+    transform-origin: center center;
+  }
+  .flip-colon { font-size: 13.5vh; font-weight: 700; line-height: 1; color: #8c9ba5; margin-bottom: 1.4vh; }
 
   .oil-card {
     width: 31.5%;
